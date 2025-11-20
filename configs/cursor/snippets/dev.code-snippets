@@ -1,0 +1,22 @@
+{
+	"Dev Marker": {
+		"prefix": "ddm",
+		"body": "${LINE_COMMENT:#} DEV MARKER - ${1:REMOVE THIS}"
+	},
+	"Dev Marker Remove": {
+		"prefix": "ddmr",
+		"body": "${LINE_COMMENT:#} DEV MARKER - REMOVE THIS"
+	},
+	"Dev Marker TODO": {
+		"prefix": "ddmt",
+		"body": "${LINE_COMMENT:#} DEV MARKER - TODO"
+	},
+	"Dev Marker Document":{
+		"prefix": "ddmd",
+		"body": "${LINE_COMMENT:#} DEV MARKER - Document this"
+	},
+	"Shouldn't happen but adding for completeness' sake":{
+		"prefix": "sake",
+		"body": "${LINE_COMMENT:#} Shouldn't happen but adding for completeness' sake."
+	}
+}
