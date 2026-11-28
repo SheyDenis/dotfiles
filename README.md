@@ -6,7 +6,7 @@ Personal repo for dotfiles and general rc files.
 
 ### .claude
 
-Claude Code files for working on this repo. The global ignore file, [`dotfiles/gitignore`](dotfiles/gitignore), lets git track only `skills/` and `hooks/`.
+Claude Code files for working on this repo. The global ignore file, [`dotfiles/gitignore`](dotfiles/gitignore), keeps `plans/` and `settings.local.json` out of git.
 
 - `skills/open-pr/` - skill for opening PRs: bumps the version and starts the PR title with it.
 
