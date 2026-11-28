@@ -9,7 +9,7 @@ Each file here is installed as `~/.<name>`.
 | `aliases`     | General aliases. Also loads the files under `~/.local/aliases`.                         |
 | `bashrc`      | Interactive bash setup: `PATH`, prompt, completion and history.                         |
 | `functions`   | General functions (`blink`, `notify`). Also loads the files under `~/.local/functions`. |
-| `gitconfig`   | Git config. Replace the `<name>` and `<email>` placeholders after installing.           |
+| `gitconfig`   | Git config. Replace the `<name>`, `<email>` and `<signingkey>` placeholders.            |
 | `gitignore`   | Global git ignore rules.                                                                |
 | `inputrc`     | Readline settings, mostly for completion.                                               |
 | `profile`     | Default browser, desktop environment, editor and pager.                                 |
@@ -38,4 +38,4 @@ python3 -m env_scripts.check_links "${targets[@]}"
 python3 -m env_scripts.create_links "${targets[@]}" --no-dry-run
 ```
 
-`gitconfig` is not linked, so that your name and email stay out of the repository. Copy it to `~/.gitconfig` and replace the placeholders.
+`gitconfig` is not linked, so that your name, email and signing key stay out of the repository. Copy it to `~/.gitconfig` and replace the placeholders. Commits and tags are signed by default, so `<signingkey>` must be the ID of your GPG key.
