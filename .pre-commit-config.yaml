@@ -10,6 +10,9 @@ repos:
       - id: check-yaml
       - id: double-quote-string-fixer
       - id: end-of-file-fixer
+      # `--fix=lf` also catches files that only use CRLF, which are not "mixed".
+      - id: mixed-line-ending
+        args: [ --fix=lf ]
       - id: no-commit-to-branch
         args: [ --branch, master ]
       - id: trailing-whitespace
@@ -17,8 +20,6 @@ repos:
     rev: 0.3.2
     hooks:
       - id: dev-marker-hook
-      - id: line-endings-hook
-      - id: symbolic-links-hook
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
     hooks:
