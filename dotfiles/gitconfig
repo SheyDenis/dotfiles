@@ -10,14 +10,20 @@
 
 [core]
     excludesfile = ~/.gitignore
-    # hooksPath = ~/git/templates/hooks/
 
 [user]
     name = <name>
     email = <email>
+    signingkey = <signingkey>
 
 [url "git@github.com:"]
     insteadOf = https://github.com/
 
 [init]
     templatedir = ~/git/templates/
+
+[commit]
+    gpgsign = true
+
+[tag]
+    gpgSign = true

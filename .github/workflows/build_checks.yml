@@ -27,4 +27,7 @@ jobs:
       - name: Install Dependencies
         run: poetry install
       - name: Check Tag Is New
-        run: '[[ -z $(git tag -l | grep -E "^$(cat VERSION)$") ]]'
+        # The separate assignment fails the step if the script fails.
+        run: |
+          version="$(python tools/get_project_version.py)"
+          [[ -z $(git tag -l "${version}") ]]

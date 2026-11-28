@@ -4,6 +4,12 @@ Personal repo for dotfiles and general rc files.
 
 ## File Structure
 
+### .claude
+
+Claude Code files for working on this repo. The global ignore file, [`dotfiles/gitignore`](dotfiles/gitignore), keeps `plans/` and `settings.local.json` out of git.
+
+- `skills/open-pr/` - skill for opening PRs: bumps the version and starts the PR title with it.
+
 ### aliases
 
 Files containing shell aliases.
@@ -14,7 +20,11 @@ General config files.
 
 ### dotfiles
 
-General dotfiles that will be copied over (or linked to by) other dotfiles.
+General dotfiles, linked into the home directory.
+
+### env_scripts
+
+Python package for checking and creating the symlinks. The directory READMEs list the commands to run.
 
 ### functions
 
@@ -26,5 +36,34 @@ Standalone helper scripts (volume, screen locking, battery/disk monitors, status
 Each script starts with a comment describing what it does and how to use it.
 
 - `screenlayout/` - xrandr scripts for switching to a single-monitor layout.
+
+### tools
+
+Repo tooling.
+
+- `get_project_version.py` - prints the version from `pyproject.toml`. The GitHub workflows use it for tagging releases.
+
+## Development
+
+Install the dev dependencies with `poetry install`, then run the tasks with `poetry run poe <task>`:
+
+| Task          | Action                                                |
+|---------------|-------------------------------------------------------|
+| `check`       | Run the lint, format, type and complexity checks      |
+| `pre-commit`  | Run all the pre-commit hooks on all files             |
+| `lint`        | Lint with ruff, without changing anything             |
+| `fix-imports` | Sort and fix the imports                              |
+| `format`      | Format the code                                       |
+| `fix`         | Apply the lint fixes (including imports), then format |
+| `typecheck`   | Type check with mypy                                  |
+| `complexity`  | Check the code complexity with xenon                  |
+
+`check`, `lint`, `typecheck` and `complexity` don't modify files. `fix-imports`, `format` and `fix` do, and so can `pre-commit`, as some hooks fix what they find.
+
+[`.pre-commit-config.yaml`](.pre-commit-config.yaml) defines the hooks. Their settings live in:
+
+- [`ruff.toml`](ruff.toml) - linting, import sorting and formatting.
+- [`mypy.ini`](mypy.ini) - type checking.
+- `.pre-commit-config.yaml` and `pyproject.toml` - the xenon thresholds, as xenon has no config file. Keep both in sync.
 
 ### TODO

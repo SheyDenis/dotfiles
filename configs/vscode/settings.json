@@ -119,5 +119,6 @@
     "claudeCode.attachOpenFile": false,
     "claudeCode.attachSelection": false,
     "claudeCode.autosave": false,
-    "claudeCode.environmentVariables": []
+    "claudeCode.environmentVariables": [],
+    "terminal.integrated.initialHint": false
 }

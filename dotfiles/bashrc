@@ -5,7 +5,7 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
-PATH="${HOME}/.local/scripts/:${HOME}/.local/bin/:${HOME}.local/share/JetBrains/Toolbox/scripts/:${PATH}"
+PATH="${HOME}/.local/scripts/:${HOME}/.local/bin/:${PATH}"
 
 for file in ~/.{aliases,functions,profile}; do
 	[ -r "${file}" ] && [ -f "${file}" ] && source "${file}"
@@ -19,10 +19,9 @@ if [ -e '/usr/share/git/completion/git-prompt.sh' ]; then
     git_ps='$(__git_ps1 " (%s)")'
     ps_string="${ps_string/\%GIT_PS_MARK\%/${git_ps}}"
     unset git_ps
-    unset tmp_ps
 else
     echo "git-prompt.sh is missing!"
-    ps_string="${PS1/\%GIT_PS_MARK\%/}"
+    ps_string="${ps_string/\%GIT_PS_MARK\%/}"
 fi
 PS1="${ps_string}"
 unset ps_string
@@ -49,3 +48,16 @@ set -o noclobber
 
 export PIPENV_VENV_IN_PROJECT=1
 export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"
+
+# nvm stuff start
+export NVM_DIR="$HOME/.nvm"
+mkdir -p "$NVM_DIR"
+source /usr/share/nvm/init-nvm.sh
+# nvm stuff end
+
+# Warn about duplicate entries in PATH, ignoring trailing slashes
+path_dups="$(tr ':' '\n' <<< "${PATH}" | sed 's:\(.\)/*$:\1:' | sort | uniq -d)"
+if [ -n "${path_dups}" ]; then
+    printf '\e[31mWARNING: duplicate paths in PATH:\n%s\e[0m\n' "${path_dups}"
+fi
+unset path_dups
