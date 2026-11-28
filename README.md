@@ -31,6 +31,12 @@ Each script starts with a comment describing what it does and how to use it.
 
 - `screenlayout/` - xrandr scripts for switching to a single-monitor layout.
 
+### tools
+
+Repo tooling.
+
+- `get_project_version.py` - prints the version from `pyproject.toml`. The GitHub workflows use it for tagging releases.
+
 ## Development
 
 Install the dev dependencies with `poetry install`, then run the tasks with `poetry run poe <task>`:
