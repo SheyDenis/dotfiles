@@ -4,18 +4,19 @@ Each file here is installed as `~/.<name>`.
 
 ## Contents
 
-| File          | Description                                                                             |
-|---------------|-----------------------------------------------------------------------------------------|
-| `aliases`     | General aliases. Also loads the files under `~/.local/aliases`.                         |
-| `bashrc`      | Interactive bash setup: `PATH`, prompt, completion and history.                         |
-| `functions`   | General functions (`blink`, `notify`). Also loads the files under `~/.local/functions`. |
-| `gitconfig`   | Git config. Replace the `<name>`, `<email>` and `<signingkey>` placeholders.            |
-| `gitignore`   | Global git ignore rules.                                                                |
-| `inputrc`     | Readline settings, mostly for completion.                                               |
-| `profile`     | Default browser, desktop environment, editor and pager.                                 |
-| `tmux.conf`   | tmux key bindings, status bar and clipboard integration.                                |
-| `vimrc`       | Vim UI, search and swap file settings.                                                  |
-| `xbindkeysrc` | Mouse button bindings for a Logitech G604.                                              |
+| File           | Description                                                                             |
+|----------------|-----------------------------------------------------------------------------------------|
+| `aliases`      | General aliases. Also loads the files under `~/.local/aliases`.                         |
+| `bash_profile` | Login shell setup: loads `.bashrc` and adds the JetBrains Toolbox scripts to `PATH`.    |
+| `bashrc`       | Interactive bash setup: `PATH`, prompt, completion and history.                         |
+| `functions`    | General functions (`blink`, `notify`). Also loads the files under `~/.local/functions`. |
+| `gitconfig`    | Git config. Replace the `<name>`, `<email>` and `<signingkey>` placeholders.            |
+| `gitignore`    | Global git ignore rules.                                                                |
+| `inputrc`      | Readline settings, mostly for completion.                                               |
+| `profile`      | Default browser, desktop environment, editor and pager.                                 |
+| `tmux.conf`    | tmux key bindings, status bar and clipboard integration.                                |
+| `vimrc`        | Vim UI, search and swap file settings.                                                  |
+| `xbindkeysrc`  | Mouse button bindings for a Logitech G604.                                              |
 
 ## Usage
 

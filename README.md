@@ -8,6 +8,7 @@ Personal repo for dotfiles and general rc files.
 
 Claude Code files for working on this repo. The global ignore file, [`dotfiles/gitignore`](dotfiles/gitignore), keeps `plans/` and `settings.local.json` out of git.
 
+- `skills/check-links/` - skill for reporting the state of the symlinks and of the files that are copied instead of linked.
 - `skills/open-pr/` - skill for opening PRs: bumps the version and starts the PR title with it.
 
 ### aliases
