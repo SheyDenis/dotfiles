@@ -63,6 +63,7 @@ bindsym $mod+Return exec i3-sensible-terminal
 
 # kill focused window
 bindsym $mod+Shift+q kill
+bindsym $mod+Shift+w exec xkill
 
 # start dmenu (a program launcher)
 #bindsym $mod+d exec --no-startup-id dmenu_run -i
@@ -134,8 +135,10 @@ set $ws6 "6"
 set $ws7 "7"
 set $ws8 "8"
 set $ws9 "9"
+# Workspace for "background" stuff like Spotify, etc.
 set $ws10 "background"
-set $ws11 "right"
+# Workspace for the "right" monitor, if used.
+#set $ws11 "right"
 
 # switch to workspace
 bindsym $mod+1 workspace number $ws1
@@ -161,15 +164,24 @@ bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
 
-# workspace configs
+##### start workspace configs
+# xprop properties - https://i3wm.org/docs/userguide.html#command_criteria
+
 workspace $ws1 output DisplayPort-0
 workspace $ws10 output DisplayPort-0
-workspace $ws11 output DisplayPort-1
-for_window [class="Spotify"] move container to workspace $ws10
-for_window [class="steam"] move container to workspace $ws10
-for_window [class="Authenticator" instance="authenticator"] floating enable
-for_window [class="xpad" instance="xpad"] floating enable
+#workspace $ws11 output DisplayPort-1
+
+for_window [class="Arandr" instance="arandr"] floating enable
+for_window [class="Solaar" instance="solaar"] floating enable
 for_window [class="Ulauncher" instance="ulauncher"] floating enable
+for_window [class="xpad" instance="xpad"] floating enable
+
+## background workspace
+for_window [class="Spotify"] move container to workspace $ws10
+for_window [class="steam" title="Friends List"] move container to workspace $ws10 floating enable
+for_window [class="steam"] move container to workspace $ws10
+
+##### end workspace configs
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
@@ -202,8 +214,27 @@ mode "resize" {
         bindsym Escape mode "default"
         bindsym $mod+r mode "default"
 }
-
 bindsym $mod+r mode "resize"
+
+# move floating windows with keys
+mode "move" {
+        bindsym $mod+Tab focus right
+
+        bindsym Left  move left
+        bindsym Down  move down
+        bindsym Up    move up
+        bindsym Right move right
+
+        bindsym h     move left
+        bindsym j     move down
+        bindsym k     move up
+        bindsym l     move right
+
+        # back to normal: Enter or Escape
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+}
+bindsym $mod+m mode "move" focus floating
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
@@ -215,11 +246,14 @@ bar {
         workspace_buttons yes
 }
 
-
-exec --no-startup-id "sleep 5 ; nmcli c up 98ad5d83-cd7a-4a2f-b2ac-0bd1bb805c57 || notify-send -u critical 'Failed to start network!'"
-exec --no-startup-id "setxkbmap -layout us,il -option 'grp:alt_space_toggle'"
+exec --no-startup-id "${HOME}/.local/scripts/only_primary.sh"
 exec --no-startup-id "mate-volume-control-status-icon"
+exec --no-startup-id /usr/lib/mate-settings-daemon/mate-settings-daemon &
 exec --no-startup-id "numlockx"
-exec --no-startup-id "xautolock -time 20 -locker ${HOME}/.local/scripts/i3lock_dpms.sh"
+exec --no-startup-id "xset dpms 0 0 0"
+exec --no-startup-id "xautolock -time 45 -locker ${HOME}/.local/scripts/i3lock_dpms.sh"
+exec --no-startup-id "${HOME}/.config/variety/scripts/set_wallpaper $(cat ${HOME}/.config/variety/wallpaper/wallpaper.jpg.txt)"
+exec --no-startup-id "sleep 5 ; conky -d"
 
 bindsym $mod+Ctrl+l exec ${HOME}/.local/scripts/i3lock_dpms.sh
+bindsym Shift+Print exec mate-screenshot -i

@@ -20,7 +20,7 @@ alias xdg-open='XDG_CURRENT_DESKTOP=MATE xdg-open'
 
 # Load more aliases
 if [[ -d "${HOME}/.local/aliases" ]]; then
-    for f in $(find "${HOME}/.local/aliases" -maxdepth 1 -type f) $(find "${HOME}/.local/aliases" -maxdepth 1 -type l -exec find "{}/" -maxdepth 1 -type f \;); do
+    for f in $(find "${HOME}/.local/aliases" -maxdepth 1 -type f ! -name '*.md') $(find "${HOME}/.local/aliases" -maxdepth 1 -type l -exec find "{}/" -maxdepth 1 -type f ! -name '*.md' \;); do
         source "${f}"
     done
 fi

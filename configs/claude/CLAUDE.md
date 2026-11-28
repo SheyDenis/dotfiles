@@ -28,3 +28,12 @@
 - Whenever you modify, add, or remove files, end your final summary message with a list of the modified/added/removed files.
 - For modified files, include how many lines were added and removed in each (e.g. `path/to/file: +12 / -3`).
 - This list must be the last part of the summary message.
+
+## TickTick
+- When I ask to be reminded of something or to create a task, use TickTick unless I specifically ask for something else.
+- For every TickTick task or reminder you create:
+  - Add the tag "Claude", plus exactly one size tag: "big", "medium" or "small" (I follow the 1-3-5 rule).
+  - Set a priority.
+  - Add the "motorcycle" tag if it's motorcycle-related.
+- If I give no date, ask whether to add one or keep it undated.
+- Before adding a dated task or reminder, check whether that day already has more than 1 big / 3 medium / 5 small tasks, and tell me if it does.

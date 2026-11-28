@@ -1,7 +1,7 @@
 " Color scheme
 " https://github.com/michalbachowski/vim-wombat256mod
-"color wombat256mod
-color desert
+color wombat256mod
+"color desert
 "set t_Co=256
 
 " UI

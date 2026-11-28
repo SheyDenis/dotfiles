@@ -1,0 +1,46 @@
+# VS Code Configs
+
+## Files location
+
+| Platform                      | Directory                                  |
+|-------------------------------|--------------------------------------------|
+| Linux (VSCodium, the default) | `~/.config/VSCodium/User/`                 |
+| Linux (Code - OSS)            | `~/.config/Code - OSS/User/`               |
+| Darwin                        | `~/Library/Application Support/Code/User/` |
+
+The usage commands link into the VSCodium directory. For another one, change `dst_dir`.
+
+## Contents
+
+| Source (this directory) | Destination (in the directory above) |
+|-------------------------|--------------------------------------|
+| `settings.json`         | `settings.json`                      |
+| `tasks.json`            | `tasks.json`                         |
+| `snippets/<name>`       | `snippets/dotfiles_<name>`           |
+
+`tasks.json` defines format and lint tasks for the current file. The Python tools run from the workspace's `.venv`, and some of them read their config from `~/git/`.
+
+## Usage
+
+Run from the repository root. See [`env_scripts`](../../env_scripts) for how the commands behave.
+
+```bash
+dst_dir="$HOME/.config/VSCodium/User"
+files=()
+for f in configs/vscode/{settings.json,tasks.json} configs/vscode/snippets/*; do
+  name="${f##*/}"
+  case "$f" in
+    */snippets/*) name="snippets/dotfiles_$name" ;;
+  esac
+  files+=("$f:$dst_dir/$name")
+done
+targets=(--files "${files[@]}")
+
+# Check the links, without changing anything.
+python3 -m env_scripts.check_links "${targets[@]}"
+
+# Create the missing links.
+python3 -m env_scripts.create_links "${targets[@]}" --no-dry-run
+```
+
+New snippet files are picked up by rerunning the commands.

@@ -14,11 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.14'
       - name: Read Version
         id: version
-        uses: juliangruber/read-file-action@v1.1.8
-        with:
-          path: ./VERSION
+        # The separate assignment fails the step if the script fails.
+        run: |
+          version="$(python tools/get_project_version.py)"
+          echo "content=${version}" >> "${GITHUB_OUTPUT}"
       - name: Create/Update tag
         uses: rickstaa/action-create-tag@v1.7.2
         with:
