@@ -4,6 +4,13 @@
 - NEVER attempt to bypass a read/write restriction on such files by other means: `cat`, `head`, `tail`, `grep`, `sed`, `awk`, `less`, `cp`, `source`, opening the file in a Python/Node/etc. script, or any other shell trick that prints, copies or leaks their contents.
 - If a task seems to need a secret file, stop and ask the user instead. If a permission denial occurs, do not work around it.
 
+# PII
+
+- NEVER commit any PII (personally identifiable information).
+- This includes file paths that may contain my home directory (use `~` or `$HOME` instead), email addresses, and similar personal details.
+- This applies to everything that goes into a commit: file contents and commit messages.
+- Before committing, check the staged diff and the commit message for PII. If you find any, or are unsure whether something counts, stop and ask me.
+
 # Notifications
 
 - When you need my attention (a question, approval, decision, or a finished long task), use the `notify` skill.
