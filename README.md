@@ -31,4 +31,27 @@ Each script starts with a comment describing what it does and how to use it.
 
 - `screenlayout/` - xrandr scripts for switching to a single-monitor layout.
 
+## Development
+
+Install the dev dependencies with `poetry install`, then run the tasks with `poetry run poe <task>`:
+
+| Task          | Action                                                |
+|---------------|-------------------------------------------------------|
+| `check`       | Run the lint, format, type and complexity checks      |
+| `pre-commit`  | Run all the pre-commit hooks on all files             |
+| `lint`        | Lint with ruff, without changing anything             |
+| `fix-imports` | Sort and fix the imports                              |
+| `format`      | Format the code                                       |
+| `fix`         | Apply the lint fixes (including imports), then format |
+| `typecheck`   | Type check with mypy                                  |
+| `complexity`  | Check the code complexity with xenon                  |
+
+`check`, `lint`, `typecheck` and `complexity` don't modify files. `fix-imports`, `format` and `fix` do, and so can `pre-commit`, as some hooks fix what they find.
+
+[`.pre-commit-config.yaml`](.pre-commit-config.yaml) defines the hooks. Their settings live in:
+
+- [`ruff.toml`](ruff.toml) - linting, import sorting and formatting.
+- [`mypy.ini`](mypy.ini) - type checking.
+- `.pre-commit-config.yaml` and `pyproject.toml` - the xenon thresholds, as xenon has no config file. Keep both in sync.
+
 ### TODO

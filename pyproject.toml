@@ -10,12 +10,11 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "isort",
     "mypy",
+    "poethepoet",
     "pre-commit",
-    "pylint",
-    "xenon",
-    "yapf"
+    "ruff",
+    "xenon"
 ]
 
 
@@ -25,3 +24,47 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 package-mode = false
+
+[tool.poe.tasks.check]
+help = "Run the lint, format, type and complexity checks, without changing anything"
+sequence = [
+    { ref = "lint" },
+    { cmd = "ruff format --diff ." },
+    { ref = "typecheck" },
+    { ref = "complexity" },
+]
+# Run all the checks even if one of them fails.
+ignore_fail = "return_non_zero"
+
+[tool.poe.tasks.pre-commit]
+help = "Run all the pre-commit hooks on all files. Some hooks modify files"
+cmd = "pre-commit run --all-files"
+
+[tool.poe.tasks.lint]
+help = "Lint with ruff, without changing anything"
+cmd = "ruff check ."
+
+[tool.poe.tasks.fix-imports]
+help = "Sort and fix the imports"
+cmd = "ruff check --select I --fix ."
+
+[tool.poe.tasks.format]
+help = "Format the code"
+cmd = "ruff format ."
+
+[tool.poe.tasks.fix]
+help = "Apply the lint fixes (including imports), then format"
+sequence = [
+    { cmd = "ruff check --fix ." },
+    { cmd = "ruff format ." },
+]
+# Format even if some lint violations can't be fixed automatically.
+ignore_fail = "return_non_zero"
+
+[tool.poe.tasks.typecheck]
+help = "Type check with mypy"
+cmd = "mypy ."
+
+[tool.poe.tasks.complexity]
+help = "Check the code complexity with xenon"
+cmd = "xenon --max-absolute B --max-modules B --max-average B env_scripts"

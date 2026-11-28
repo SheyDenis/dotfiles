@@ -1,9 +1,10 @@
 from argparse import ArgumentParser
+from typing import Any
 
 from .constants import LOGGER_DEBUG_ARG
 
 
-def get_base_parser(**kwargs) -> ArgumentParser:
+def get_base_parser(**kwargs: Any) -> ArgumentParser:
     """Get the base parser with the common arguments."""
     parser = ArgumentParser(**kwargs)
 

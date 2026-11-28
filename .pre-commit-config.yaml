@@ -17,10 +17,26 @@ repos:
     rev: 0.3.2
     hooks:
       - id: dev-marker-hook
-      - id: isort-hook
       - id: line-endings-hook
-      - id: mypy-hook
-      - id: pylint-hook
       - id: symbolic-links-hook
-      - id: xenon-hook
-      - id: yapf-hook
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      # `ruff-check --fix` must run before `ruff-format`. Config: ruff.toml
+      - id: ruff-check
+        args: [ --fix ]
+        types_or: [ python, pyi ]
+      - id: ruff-format
+        types_or: [ python, pyi ]
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.4.1
+    hooks:
+      # Config: mypy.ini. The empty list drops the hook's default args.
+      - id: mypy
+        args: [ ]
+  - repo: https://github.com/rubik/xenon
+    rev: v0.9.3
+    hooks:
+      # xenon has no config file support, so these args are its config.
+      - id: xenon
+        args: [ --max-absolute=B, --max-modules=B, --max-average=B ]
