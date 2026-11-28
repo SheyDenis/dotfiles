@@ -32,6 +32,8 @@ class LinkTarget(NamedTuple):
     src: str
     dst: str
     type_: TargetType
+    # Destination root of the tree the target belongs to. The root, and the directories below it, must not be symlinks.
+    tree_root: str | None = None
 
 
 def __normalize_path(path: str) -> str:
@@ -54,8 +56,38 @@ def __parse_file_target(value: str) -> LinkTarget:
     return __parse_target(value, TargetType.FILE)
 
 
+def __parse_tree(value: str) -> LinkTarget:
+    return __parse_target(value, TargetType.DIRECTORY)
+
+
+def __expand_tree(tree: LinkTarget) -> list[LinkTarget]:
+    """Get a file target for every file in a tree, keeping the relative paths."""
+    src_root = Path(tree.src)
+    if not src_root.is_dir():
+        # Not an error, as git does not keep empty directories.
+        logger.warning('skipping tree: [%s] is not an existing directory', tree.src)
+        return []
+
+    return [
+        LinkTarget(src=str(src), dst=str(Path(tree.dst) / src.relative_to(src_root)), type_=TargetType.FILE, tree_root=tree.dst)
+        for src in sorted(src_root.rglob('*'))
+        if src.is_file()
+    ]
+
+
+def __find_invalid_parent(target: LinkTarget) -> Path | None:
+    """Find the topmost directory, from the tree root down, that is a symlink or not a directory."""
+    if target.tree_root is None:
+        return None
+
+    for parent in reversed(Path(target.dst).parents):
+        if parent.is_relative_to(target.tree_root) and (parent.is_symlink() or (parent.exists() and not parent.is_dir())):
+            return parent
+    return None
+
+
 def add_target_arguments(parser: ArgumentParser) -> None:
-    """Add the --dirs and --files arguments."""
+    """Add the --dirs, --files and --trees arguments."""
     parser.add_argument(
         '--dirs',
         nargs='+',
@@ -74,14 +106,22 @@ def add_target_arguments(parser: ArgumentParser) -> None:
         metavar='SRC:DST',
         help='Files, each linked from DST to SRC',
     )
+    parser.add_argument(
+        '--trees',
+        nargs='+',
+        action='extend',
+        default=[],
+        type=__parse_tree,
+        metavar='SRC:DST',
+        help='Directory trees, linking each file in SRC to the same relative path in DST',
+    )
 
 
 def get_targets(parser: ArgumentParser, args: Namespace) -> list[LinkTarget]:
-    """Get the parsed targets, exiting with a parser error if there are none."""
-    targets: list[LinkTarget] = [*args.dirs, *args.files]
-    if not targets:
-        parser.error('At least one of --dirs or --files is required')
-    return targets
+    """Get the parsed targets, exiting with a parser error if no arguments for them were given."""
+    if not (args.dirs or args.files or args.trees):
+        parser.error('At least one of --dirs, --files or --trees is required')
+    return [*args.dirs, *args.files, *(target for tree in args.trees for target in __expand_tree(tree))]
 
 
 def check_link(target: LinkTarget) -> LinkStatus:
@@ -89,6 +129,12 @@ def check_link(target: LinkTarget) -> LinkStatus:
     src_exists = Path(target.src).is_dir() if target.type_ == TargetType.DIRECTORY else Path(target.src).is_file()
     if not src_exists:
         logger.error('ALERT: source [%s] is not an existing %s', target.src, target.type_.value)
+        return LinkStatus.CONFLICT
+
+    # Checked before the destination, which would otherwise be resolved through the invalid parent.
+    invalid_parent = __find_invalid_parent(target)
+    if invalid_parent is not None:
+        logger.error('ALERT: cannot link [%s], [%s] is a symlink or not a directory', target.dst, invalid_parent)
         return LinkStatus.CONFLICT
 
     if Path(target.dst).is_symlink():
