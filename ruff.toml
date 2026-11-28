@@ -42,26 +42,6 @@ select = [
     "PLR0916",  # too-many-boolean-expressions
     "PLR1702",  # too-many-nested-blocks
 ]
-ignore = [
-    # pylint: missing-module-docstring (modules and packages).
-    "D100",
-    "D104",
-    # pylint: unnecessary-pass.
-    "PIE790",
-    # An optional extension in pylint, which is not enabled.
-    "PLR2004",
-    # `env_scripts/utils/argparse.py` shadows the stdlib module name.
-    "A005",
-    # Conflict with `ruff format`.
-    "COM812",
-    "COM819",
-    "D206",
-    "D300",
-    "E111",
-    "E114",
-    "E117",
-    "W191",
-]
 
 [lint.isort]
 known-first-party = ["env_scripts"]

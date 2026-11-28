@@ -1,3 +1,5 @@
+"""Common command line arguments."""
+
 from argparse import ArgumentParser
 from typing import Any
 

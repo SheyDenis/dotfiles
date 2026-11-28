@@ -1,3 +1,5 @@
+"""Constants shared by the scripts."""
+
 from typing import Final
 
 # Script execution constants
