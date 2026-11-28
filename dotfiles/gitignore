@@ -28,19 +28,20 @@ cmake-build-*/
 http-client.env.json
 http-client.private.env.json
 
+# LLM
+**/.claude/plans/
+**/.claude/settings.local.json
+**/CLAUDE.local.md
+
 # Misc
-.*/
-!.github/
-!.vscode/
-.DS_Store/
 *.log
 
 # Python
-__pycache__/
+*.egg-info/
+*.whl
 .mypy_cache/
 .pytest_cache/
 .venv/
-*.egg-info/
-*.whl
+__pycache__/
 dist/
 venv/
