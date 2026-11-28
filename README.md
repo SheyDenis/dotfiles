@@ -14,7 +14,11 @@ General config files.
 
 ### dotfiles
 
-General dotfiles that will be copied over (or linked to by) other dotfiles.
+General dotfiles, linked into the home directory.
+
+### env_scripts
+
+Python package for checking and creating the symlinks. The directory READMEs list the commands to run.
 
 ### functions
 

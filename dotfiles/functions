@@ -34,7 +34,7 @@ function notify() {
 
 # Load more functions
 if [[ -d "${HOME}/.local/functions" ]]; then
-    for f in $(find "${HOME}/.local/functions" -maxdepth 1 -type f) $(find "${HOME}/.local/functions" -maxdepth 1 -type l -exec find "{}/" -maxdepth 1 -type f \;); do
+    for f in $(find "${HOME}/.local/functions" -maxdepth 1 -type f ! -name '*.md') $(find "${HOME}/.local/functions" -maxdepth 1 -type l -exec find "{}/" -maxdepth 1 -type f ! -name '*.md' \;); do
         source "${f}"
     done
 fi

@@ -1,14 +1,14 @@
+"""Logger setup."""
 import logging
 import sys
+from functools import cache
 from typing import Final, Optional
 
 from .constants import LOGGER_DEBUG_ARG
 
-__LOGGER_SETUP: bool = False
-__LOGGER: logging.Logger
-
 
 def setup_logger(log_level: Optional[int] = None) -> logging.Logger:
+    """Configure logging and return the root logger."""
     log_format: Final[str] = '[%(asctime)s][%(levelname)-8s][%(funcName)s:%(lineno)d] %(message)s'
     if log_level is None:
         log_level = logging.DEBUG if LOGGER_DEBUG_ARG in sys.argv else logging.INFO
@@ -18,12 +18,7 @@ def setup_logger(log_level: Optional[int] = None) -> logging.Logger:
     return logging.getLogger()
 
 
-def get_logger():
-    global __LOGGER_SETUP
-    global __LOGGER
-
-    if not __LOGGER_SETUP:
-        __LOGGER_SETUP = True
-        __LOGGER = setup_logger()
-
-    return __LOGGER
+@cache
+def get_logger() -> logging.Logger:
+    """Get the root logger, setting up logging on the first call."""
+    return setup_logger()

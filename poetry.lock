@@ -695,18 +695,6 @@ certifi = ["certifi"]
 completion = ["shtab (>=1.11)"]
 
 [[package]]
-name = "overrides"
-version = "7.7.0"
-description = "A decorator to automatically detect mismatch when overriding a method."
-optional = false
-python-versions = ">=3.6"
-groups = ["main"]
-files = [
-    {file = "overrides-7.7.0-py3-none-any.whl", hash = "sha256:c7ed9d062f78b8e4c1a7b70bd8796b35ead4d9f510227ef9c5dc7626c60d7e49"},
-    {file = "overrides-7.7.0.tar.gz", hash = "sha256:55158fa3d93b98cc75299b1e67078ad9003ca27945c76162c1c0766d6f91820a"},
-]
-
-[[package]]
 name = "packaging"
 version = "26.4"
 description = "Core utilities for Python packages"
@@ -1040,4 +1028,4 @@ platformdirs = ">=3.5.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14"
-content-hash = "0254b4de3adface5c2785c2d3b4e80f16b559e1758bcf10d4362a15fd38485aa"
+content-hash = "cf6050856e519fb730cd9adbb94434c133b2596fde9f31f04f08786d854f73be"
