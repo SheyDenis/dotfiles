@@ -1,10 +1,10 @@
 [project]
 name = "dotfiles"
-version = "0.5.2"
+version = "0.6.0"
 description = ""
 authors = []
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 
 dependencies = []
 
@@ -16,14 +16,6 @@ dev = [
     "ruff",
     "xenon"
 ]
-
-
-[build-system]
-requires = ["poetry-core>=2.5.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.poetry]
-package-mode = false
 
 [tool.poe.tasks.check]
 help = "Run the lint, format, type and complexity checks, without changing anything"
