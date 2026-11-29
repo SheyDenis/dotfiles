@@ -21,11 +21,12 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v7.0.0
         with:
-          python-version: '3.14'
-      - name: Install Poetry
-        uses: snok/install-poetry@v1.4.2
+          python-version: '3.13'
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
       - name: Install Dependencies
-        run: poetry install
+        # `--locked` fails the step if `uv.lock` is out of date.
+        run: uv sync --locked
       - name: Check Tag Is New
         # The separate assignment fails the step if the script fails.
         run: |

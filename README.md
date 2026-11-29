@@ -46,7 +46,7 @@ Repo tooling.
 
 ## Development
 
-Install the dev dependencies with `poetry install`, then run the tasks with `poetry run poe <task>`:
+The project uses [uv](https://docs.astral.sh/uv/). Install the dev dependencies with `uv sync`, then run the tasks with `uv run poe <task>`:
 
 | Task          | Action                                                |
 |---------------|-------------------------------------------------------|

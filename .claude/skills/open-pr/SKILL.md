@@ -40,12 +40,20 @@ Otherwise, raise the version above the one on `master`, to a version that has no
 - **Patch** (`0.5.0` -> `0.5.1`): fixes, config tweaks, docs and other small changes.
 - **Minor** (`0.5.1` -> `0.6.0`): new features or tools, large reworks, or changes that break how something is used.
 
-A version or bump level given by the user takes precedence. If you can't tell which level fits, ask. Commit the bump on the branch.
+A version or bump level given by the user takes precedence. If you can't tell which level fits, ask.
+
+`uv.lock` records the project version too, so update it after changing the version:
+
+```bash
+uv lock
+```
+
+The PR checks fail if `uv.lock` is out of date. Commit `pyproject.toml` and `uv.lock` together on the branch.
 
 ## 3. Run the checks
 
 ```bash
-poetry run poe check
+uv run poe check
 ```
 
 The PR workflow doesn't run these, so this is the place to catch failures. If something fails, tell the user before going on.
