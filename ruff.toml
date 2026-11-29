@@ -1,6 +1,6 @@
 # Ruff replaces isort, yapf and pylint. Settings follow:
 # https://github.com/SheyDenis/pre-commit-hooks/tree/master/personal_pre_commit_hooks/configs
-target-version = "py314"
+target-version = "py313"
 line-length = 140
 indent-width = 4
 extend-exclude = [".build", ".claude"]
