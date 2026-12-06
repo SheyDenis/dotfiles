@@ -2,11 +2,13 @@
 
 ## Files location
 
-| Platform                      | Directory                                  |
-|-------------------------------|--------------------------------------------|
-| Linux (VSCodium, the default) | `~/.config/VSCodium/User/`                 |
-| Linux (Code - OSS)            | `~/.config/Code - OSS/User/`               |
-| Darwin                        | `~/Library/Application Support/Code/User/` |
+| Platform                      | Directory                                      |
+|-------------------------------|------------------------------------------------|
+| Linux (VSCodium, the default) | `~/.config/VSCodium/User/`                     |
+| Linux (Code - OSS)            | `~/.config/Code - OSS/User/`                   |
+| Linux (Code)                  | `~/.config/Code/User/`                         |
+| Darwin (Code)                 | `~/Library/Application Support/Code/User/`     |
+| Darwin (VSCodium)             | `~/Library/Application Support/VSCodium/User/` |
 
 The usage commands link into the VSCodium directory. For another one, change `dst_dir`.
 

@@ -233,6 +233,27 @@ command! reload :write | restart full
 " You can also add %CLEAR if you want to clear screen before running FUSE
 " program.  There is also %FOREGROUND, which is useful for entering passwords.
 
+" Denis filetypes change start
+
+" Code
+filetype {*.cmake} vim
+filetype {*.go} vim
+filetype {*.h,*.hpp,*.c,*.cpp} vim
+filetype {*.py,*.pyi} vim
+filetype {*.sh} vim
+
+" Misc
+filetype {*.csv,*.xml} vim
+filetype {*.diff,*.patch} vim
+filetype {*.json} vim
+filetype {*.log} vim
+filetype {*.md} vim
+filetype {*.toml,*.tml} vim
+filetype {*.txt} vim
+filetype {*.yaml,*.yml} vim
+
+" Denis filetypes change end
+
 " Pdf
 filextype {*.pdf},<application/pdf> zathura %c %i, apvlv %c, xpdf %c
 fileviewer {*.pdf},<application/pdf> pdftotext -nopgbrk %c -
