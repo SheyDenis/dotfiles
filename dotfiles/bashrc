@@ -13,7 +13,7 @@ done
 unset file
 
 # Set PS1
-ps_string='- [${?}][\D{%H:%M:%S}][\u@\h \W%GIT_PS_MARK%]\$ '
+ps_string='- [\[\e[$(($? ? 31 : 32))m\]${?}\[\e[0m\]][\D{%H:%M:%S}][\u@\h \W%GIT_PS_MARK%]\$ '
 if [ -e '/usr/share/git/completion/git-prompt.sh' ]; then
     source /usr/share/git/completion/git-prompt.sh
     git_ps='$(__git_ps1 " (%s)")'
