@@ -2,39 +2,55 @@
 # ~/.functions
 #
 
-function blink() {
-    # Makes the terminal window label in the application list to bold.
-
-    window_title="$(wmctrl -l | grep "$(printf '0x%0.8x' ${WINDOWID})" | awk '{for (i = 4; i <= NF; i++){ printf "%s" $i, OFS} print "" }')"
+# blink is Linux only (needs wmctrl and notify-send).
+if [[ "$(uname)" == Linux ]]; then
+  # Flag this terminal window as demanding attention (bold in the window list).
+  # Usage: blink [-n [message...]]   (-n also sends a desktop notification with the window title and message)
+  function blink() {
+    window_title="$(wmctrl -l | grep "$(printf '0x%0.8x' "${WINDOWID:-0}")" | awk '{for (i = 4; i <= NF; i++){ printf "%s" $i, OFS} print "" }')"
     if [ -z "${window_title}" ]; then
-        window_title="Window title missing!"
+      window_title="Window title missing!"
     fi
 
-    for flag in ${@}; do
-        if [ "${flag}" == '-n' ]; then
-            shift
-            args+="${@}"
-            notify-send -t 0 "$(date)" "${window_title}\n ${args}"
-            break
-        else
-            # args+="${flag} "
-            shift
-        fi
+    for flag in "$@"; do
+      if [ "${flag}" == '-n' ]; then
+        shift
+        args+="$*"
+        notify-send -t 0 "$(date)" "${window_title}\n ${args}"
+        break
+      else
+        # args+="${flag} "
+        shift
+      fi
     done
 
     [ -n "${WINDOWID}" ] && wmctrl -i -r "${WINDOWID}" -b add,demands_attention
     return
-}
+  }
+fi
 
-function notify() {
-    # cmd="display notification \"$@\""
-    cmd="display alert \"[rc=${?}] $@\""
-    osascript -e ${cmd}
-}
+# notify is macOS only (needs osascript).
+if [[ "$(uname)" == Darwin ]]; then
+  # Show an alert or a notification with the exit status of the previous command and a message.
+  # Usage: notify [-a|--alert] [-n|--notification] [message...]   (default alert, which also wins if both are given)
+  function notify() {
+    local rc=${?} alert='' notification='' kind='alert'
+    while true; do
+      case "${1}" in
+      -a | --alert) alert=1 ;;
+      -n | --notification) notification=1 ;;
+      *) break ;;
+      esac
+      shift
+    done
+    [[ -n "${notification}" && -z "${alert}" ]] && kind='notification'
+    osascript -e "display ${kind} \"[rc=${rc}] $*\""
+  }
+fi
 
 # Load more functions
 if [[ -d "${HOME}/.local/functions" ]]; then
-    for f in $(find "${HOME}/.local/functions" -maxdepth 1 -type f ! -name '*.md') $(find "${HOME}/.local/functions" -maxdepth 1 -type l -exec find "{}/" -maxdepth 1 -type f ! -name '*.md' \;); do
-        source "${f}"
-    done
+  for f in $(find "${HOME}/.local/functions" -maxdepth 1 -type f ! -name '*.md') $(find "${HOME}/.local/functions" -maxdepth 1 -type l -exec find "{}/" -maxdepth 1 -type f ! -name '*.md' \;); do
+    source "${f}"
+  done
 fi

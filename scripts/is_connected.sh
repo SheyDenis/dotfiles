@@ -3,4 +3,4 @@
 
 dest="8.8.8.8"
 
-ping "${dest}" -c 1 -w 1 &> /dev/null && echo "Connected" || echo "Not Connected"
+ping "${dest}" -c 1 -w 1 &>/dev/null && echo "Connected" || echo "Not Connected"

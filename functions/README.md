@@ -8,9 +8,11 @@ Optional, tool specific shell functions. General functions are in [`dotfiles/fun
 |-----------|-----------------------------------------------------|----------------------------------------------------------------------------------------------|
 | `brew`    | `brew-check-linked <formula>`                       | Check whether a Homebrew formula is linked.                                                  |
 | `docker`  | `docker-copy-to-container <id> <file>...`           | Copy files to `/tmp` in a container.                                                         |
+| `npm`     | `npm-get-version [-g] <package>`                    | Print the installed version of a package.                                                    |
+| `npm`     | `npm-update-package [-g] <package>`                 | Update an installed package.                                                                 |
 | `openssl` | `openssl-download-server-certificate <host> [port]` | Append the server's certificates to `<host>.pem` (default port 443).                         |
 | `openssl` | `openssl-show-certificate <path>`                   | Print a certificate as text.                                                                 |
-| `openssl` | `openssl-show-certificate-chain <path> [option]`    | Print the certificates in a chain file. `option` is passed to `openssl pkcs7`, e.g. `-text`. |
+| `openssl` | `openssl-show-certificate-chain <path> [option]...` | Print the certificates in a chain file. Options are passed to `openssl pkcs7`, e.g. `-text`. |
 
 ## Usage
 
