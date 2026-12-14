@@ -3,6 +3,8 @@
 # Homebrew is only used on macOS here, so define nothing elsewhere.
 [[ "$(uname)" == Darwin ]] || return 0
 
+# Print whether a formula is linked. Returns 0 if it is, 1 if not.
+# Usage: brew-check-linked <formula>
 function brew-check-linked() {
   if [[ $(brew unlink --dry-run "$1" | wc -l) -gt 1 ]]; then
     echo "+ $1 is linked"

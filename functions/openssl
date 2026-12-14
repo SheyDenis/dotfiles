@@ -1,16 +1,22 @@
 # openssl functions
 
+# Append the certificates a server sends to <host>.pem in the current directory.
+# Usage: openssl-download-server-certificate <host> [port]   (default port 443)
 function openssl-download-server-certificate() {
   HOST="${1}"
   PORT="${2:-443}"
   openssl s_client -connect "${HOST}:${PORT}" -showcerts </dev/null | sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' >>"${HOST#https://}.pem"
 }
 
+# Print a certificate as text. Only the first one, if the file holds several.
+# Usage: openssl-show-certificate <path>
 function openssl-show-certificate() {
   CERT_PATH="${1}"
   openssl x509 -in "${CERT_PATH}" -text
 }
 
+# Print every certificate in a chain file.
+# Usage: openssl-show-certificate-chain <path> [option]...   (options go to `openssl pkcs7`, e.g. -text)
 function openssl-show-certificate-chain() {
   CERT_PATH="${1}"
   openssl crl2pkcs7 -nocrl -certfile "${CERT_PATH}" | openssl pkcs7 -print_certs "${@:2}"

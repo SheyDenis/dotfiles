@@ -1,5 +1,7 @@
 # docker functions
 
+# Copy files to /tmp in a container. Missing files are skipped.
+# Usage: docker-copy-to-container <container_id_or_name> <file>...
 function docker-copy-to-container() {
   # Check if at least two arguments are provided (container ID/name and at least one file)
   if [ "$#" -lt 2 ]; then

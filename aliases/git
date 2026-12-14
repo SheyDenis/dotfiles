@@ -6,6 +6,7 @@ alias git-fetch-prune-dry-run='git fetch --prune --dry-run'
 # List local branches whose upstream is gone. Run `git fetch --prune` first.
 alias git-list-gone='git for-each-ref --format "%(refname) %(upstream:track)" refs/heads | grep "\[gone\]" | sed -e "s/refs\/heads\///" -e "s/ \[gone\]//"'
 
+# List the gone branches and ask to continue. The answer is stored in RES_.
 if [[ "${SHELL##*/}" == "sh" || "${SHELL##*/}" == "bash" ]]; then
   alias git-confirm-clear-gone='echo -e "About to clear gone branches:\n\n$(git-list-gone)\n" ; read -p "Continue?" "RES_"'
 elif [[ "${SHELL##*/}" == "zsh" ]]; then

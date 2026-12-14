@@ -2,19 +2,26 @@
 # ~/.aliases
 #
 
+# Ring the terminal bell, e.g. `long-command; bell`.
 alias bell='echo -e \\a'
 alias cp='cp -i'
 alias df='df -h'
 alias dirs='dirs -v'
 alias du='du -h'
-alias free='free -h'
 alias grep='grep --color=auto'
 alias ls='ls --color=auto -hF'
 alias mv='mv -i'
 alias q='exit'
 alias rm='rm -i'
+# Don't save this session's history to the history file.
 alias unset-histfile='unset HISTFILE'
-alias xdg-open='XDG_CURRENT_DESKTOP=MATE xdg-open'
+
+# Linux only.
+if [[ "$(uname)" == Linux ]]; then
+  alias free='free -h'
+  # Make xdg-open pick applications the way the MATE desktop does.
+  alias xdg-open='XDG_CURRENT_DESKTOP=MATE xdg-open'
+fi
 
 # sudo aliases
 
