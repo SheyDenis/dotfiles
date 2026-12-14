@@ -1,5 +1,9 @@
 # git aliases
 
+# Show what `git fetch --prune` would fetch and remove, without changing anything.
+alias git-fetch-prune-dry-run='git fetch --prune --dry-run'
+
+# List local branches whose upstream is gone. Run `git fetch --prune` first.
 alias git-list-gone='git for-each-ref --format "%(refname) %(upstream:track)" refs/heads | grep "\[gone\]" | sed -e "s/refs\/heads\///" -e "s/ \[gone\]//"'
 
 if [[ "${SHELL##*/}" == "sh" || "${SHELL##*/}" == "bash" ]]; then
@@ -11,4 +15,5 @@ else
     alias git-confirm-clear-gone='false'
 fi
 
+# After confirmation, force delete the gone branches (`git branch -D`), even if they are unmerged.
 alias git-clear-gone='git-confirm-clear-gone && echo -e "\n" ; [[ "${RES_}" =~ ^[Yy]$ ]] && echo "Clearing gone branches" && for b in $(git-list-gone); do git branch -D "${b}"; done ; echo "Remaining branches:" ; git branch -a | cat --'
