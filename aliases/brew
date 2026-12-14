@@ -1,5 +1,8 @@
 # brew aliases
 
+# Homebrew is only used on macOS here, so define nothing elsewhere.
+[[ "$(uname)" == Darwin ]] || return 0
+
 alias brew-cleanup-check='brew cleanup --dry-run && brew autoremove --dry-run'
 alias brew-cleanup='brew cleanup && brew autoremove'
 alias brew-list-installed-dependency='brew list --installed-as-dependency'

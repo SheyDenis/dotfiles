@@ -1,4 +1,7 @@
 # pipenv aliases
 
+# Define nothing if pipenv is not installed.
+command -v pipenv >/dev/null 2>&1 || return 0
+
 alias pipenv-clean-env='pipenv --venv && yes | pipenv run pip3 uninstall $(pipenv run pip3 list installed | tail +2 | grep -E "^[a-zA-Z]" | grep -oE "^[^[:space:]]+" | grep -vE "^(pip|setuptools|six|wheel)$" | tr "\n" " ") && pipenv run pip3 list installed'
 alias pipenv-refresh-env='pipenv-clean-env && pipenv sync --dev'

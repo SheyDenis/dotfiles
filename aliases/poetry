@@ -1,0 +1,15 @@
+# poetry aliases
+
+# Define nothing if poetry is not installed.
+command -v poetry >/dev/null 2>&1 || return 0
+
+# Create a virtual environment in .venv, where poetry-source-env expects it.
+alias poetry-create-env='POETRY_VIRTUALENVS_IN_PROJECT=true poetry env use python3'
+# Install the project's dependencies, including the dev group.
+alias poetry-install-deps='poetry install'
+# Activate .venv in the current shell.
+alias poetry-source-env='source .venv/bin/activate'
+# Upgrade the locked dependencies and install them.
+alias poetry-update-deps='poetry update'
+# Update poetry itself. A package manager install should be updated through it instead.
+alias poetry-update-self='poetry self update'

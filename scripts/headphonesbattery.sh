@@ -5,7 +5,7 @@
 
 level="$(headsetcontrol -b 2>/dev/null | tail -1 | cut -d" " -f2)"
 if [ ${#level} -gt 1 ]; then
-    echo ${level}
+  echo ${level}
 else
-    echo "-100%"
+  echo "-100%"
 fi
