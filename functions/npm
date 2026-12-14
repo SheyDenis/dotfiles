@@ -1,9 +1,80 @@
 # npm functions
 
-function npm-get-version() {
-  ls
+# Print the installed version of a package, or fail and suggest similarly named ones.
+# Usage: _npm-installed-version <true|false (global)> <package>
+function _npm-installed-version() {
+  npm ls --global="$1" --depth=0 --json 2>/dev/null | node -e '
+    const want = process.argv[1];
+    const deps = JSON.parse(require("fs").readFileSync(0)).dependencies || {};
+    const names = Object.keys(deps).filter((name) => deps[name].version);
+    if (names.includes(want)) {
+      console.log(deps[want].version);
+      process.exit();
+    }
+
+    // Levenshtein distance
+    const distance = (a, b) => {
+      let row = [...Array(b.length + 1).keys()];
+      for (let i = 1; i <= a.length; i++) {
+        const next = [i];
+        for (let j = 1; j <= b.length; j++)
+          next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]));
+        row = next;
+      }
+      return row[b.length];
+    };
+    // Compare without the scope, so claude-code finds @anthropic-ai/claude-code.
+    const bare = (name) => name.split("/").pop().toLowerCase();
+    const w = bare(want);
+    const similar = names.filter((name) => {
+      const n = bare(name);
+      const contains = Math.min(n.length, w.length) >= 3 && (n.includes(w) || w.includes(n));
+      return contains || distance(n, w) <= Math.max(1, Math.floor(w.length / 4));
+    });
+
+    console.error("Error: package \"" + want + "\" is not installed.");
+    if (similar.length) console.error("Did you mean " + similar.join(", ") + "?");
+    process.exitCode = 1;
+  ' -- "$2"
 }
 
+# Print the installed version of a package.
+# Usage: npm-get-version [-g|--global] <package>
+function npm-get-version() {
+  local global=false
+  if [[ "$1" == -g || "$1" == --global ]]; then
+    global=true
+    shift
+  fi
+  if [[ $# -ne 1 ]]; then
+    echo "Usage: npm-get-version [-g|--global] <package>" >&2
+    return 2
+  fi
+
+  # The @ of a scoped package is optional.
+  local name="$1"
+  [[ "${name}" == */* && "${name}" != @* ]] && name="@${name}"
+
+  _npm-installed-version "${global}" "${name}"
+}
+
+# Update an installed package. A local one stays within its package.json version range.
+# Usage: npm-update-package [-g|--global] <package>
 function npm-update-package() {
-  ls
+  local global=false
+  if [[ "$1" == -g || "$1" == --global ]]; then
+    global=true
+    shift
+  fi
+  if [[ $# -ne 1 ]]; then
+    echo "Usage: npm-update-package [-g|--global] <package>" >&2
+    return 2
+  fi
+
+  # The @ of a scoped package is optional.
+  local name="$1"
+  [[ "${name}" == */* && "${name}" != @* ]] && name="@${name}"
+
+  _npm-installed-version "${global}" "${name}" >/dev/null || return
+  npm update --global="${global}" "${name}"
 }
