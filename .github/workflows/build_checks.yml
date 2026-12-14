@@ -32,3 +32,9 @@ jobs:
         run: |
           version="$(python tools/get_project_version.py)"
           [[ -z $(git tag -l "${version}") ]]
+      - name: Run Pre-Commit Hooks
+        # Covers JSON/YAML and file hygiene, ruff lint and format, mypy and xenon.
+        run: uv run pre-commit run --all-files --show-diff-on-failure
+      - name: Check Shell Formatting
+        # shfmt is not a pre-commit hook. Keep the files in sync with the `format-shell` task.
+        run: find aliases functions scripts -type f ! -name '*.md' -exec uv run shfmt -i 4 -d {} +

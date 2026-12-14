@@ -7,6 +7,13 @@ repos:
       - id: check-added-large-files
       - id: check-shebang-scripts-are-executable
       - id: check-json
+        # The keybindings files have comments, which this hook rejects.
+        exclude: |
+          (?x)^(
+              configs/cursor/keybindings\.json|
+              configs/vscode/keybindings\.json|
+              configs/vscode/keybindings\.darwin\.json
+          )$
       - id: check-yaml
       - id: double-quote-string-fixer
       - id: end-of-file-fixer
@@ -17,9 +24,22 @@ repos:
         args: [ --branch, master ]
       - id: trailing-whitespace
   - repo: https://github.com/SheyDenis/pre-commit-hooks
-    rev: 0.4.0
+    rev: 0.4.1
     hooks:
       - id: dev-marker-hook
+        # These files contain dev markers on purpose.
+        args:
+          - --exclude=configs/claude/CLAUDE.md
+          - --exclude=configs/cursor/snippets/dev.code-snippets
+          - --exclude=configs/cursor/snippets/go.code-snippets
+          - --exclude=configs/vscode/settings.darwin.json
+          - --exclude=configs/vscode/settings.json
+          - --exclude=configs/vscode/snippets/c.code-snippets
+          - --exclude=configs/vscode/snippets/cmake.code-snippets
+          - --exclude=configs/vscode/snippets/cpp.code-snippets
+          - --exclude=configs/vscode/snippets/dev.code-snippets
+          - --exclude=configs/vscode/snippets/go.code-snippets
+          - --exclude=configs/vscode/snippets/python.code-snippets
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
     hooks:
