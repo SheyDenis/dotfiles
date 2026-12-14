@@ -76,8 +76,61 @@
             ]
         }
     },
-    "workbench.colorTheme": "Dark+",
-    "editor.renderWhitespace": "trailing",
+    "workbench.colorTheme": "dark-jetbrains-color-theme",
+    "window.autoDetectColorScheme": true,
+    "workbench.preferredLightColorTheme": "dark-jetbrains-color-theme",
+    "window.commandCenter": true,
+    "security.workspace.trust.enabled": true,
+    "go.inlayHints.constantValues": true,
+    "go.inlayHints.compositeLiteralFields": true,
+    "go.inlayHints.assignVariableTypes": true,
+    "go.inlayHints.ignoredError": true,
+    "go.lintTool": "golint",
+    "go.playground": {
+        "openbrowser": false,
+        "share": false,
+        "run": false
+    },
+    "go.toolsEnvVars": {
+        "_GOPRIVATE": "<GOPRIVATE_VALUE_HERE>",
+        "GOROOT": "~/go/sdk/go1.26.4"
+    },
+    "go.editorContextMenuCommands": {
+        "playground": false
+    },
+    "go.survey.prompt": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.fontFamily": "'JetBrains Mono'",
+    "files.autoSave": "onWindowChange",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false
+    },
+    "editor.renderWhitespace": "all",
+    "editor.dragAndDrop": false,
+    "workbench.editor.dragToOpenWindow": false,
+    "search.quickOpen.includeSymbols": true,
+    "search.searchEditor.focusResultsOnSearch": true,
+    "search.showLineNumbers": true,
+    "search.mode": "view",
+    "todo-tree.highlights.useColourScheme": true,
+    "todo-tree.general.tags": [
+        "BUG",
+        "HACK",
+        "FIXME",
+        "TODO",
+        "XXX",
+        "[ ]",
+        "[x]",
+        "DEV MARKER"
+    ],
+    "editor.indentSize": "tabSize",
+    "partialDiff.enableTelemetry": false,
+    "git.path": "/usr/bin/git",
+    "indentRainbow.errorColor": "rgba(128,32,32,0)",
+    "workbench.editor.highlightModifiedTabs": true,
+    "workbench.editor.focusRecentEditorAfterClose": false,
     "editor.tabCompletion": "on",
     "editor.tabSize": 2,
     "scm.alwaysShowActions": true,
@@ -120,5 +173,17 @@
     "claudeCode.attachSelection": false,
     "claudeCode.autosave": false,
     "claudeCode.environmentVariables": [],
-    "terminal.integrated.initialHint": false
+    "chat.useClaudeHooks": true,
+    "todo-tree.ripgrep.ripgrep": "/usr/bin/rg",
+    "chat.titleBar.signIn.enabled": false,
+    "workbench.browser.showInTitleBar": true,
+    "terminal.integrated.initialHint": false,
+    "chat.agent.enabled": false,
+    "indentRainbow.colors": [
+        "rgba(255,255,64,0.07)",
+        "rgba(127,255,127,0.07)",
+        "rgba(255,127,255,0.07)",
+        "rgba(79,236,236,0.07)"
+    ],
+    "indentRainbow.colorOnWhiteSpaceOnly": true
 }

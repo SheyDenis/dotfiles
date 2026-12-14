@@ -13,11 +13,11 @@ echo "Selected mode: ${MODE}"
 
 case "${MODE}" in
 "${MODE_32_9}" | "${MODE_21_9}")
-;;
+  ;;
 *)
-echo "Usage: ${0} [${MODE_32_9},${MODE_21_9}]"
-exit 1
-;;
+  echo "Usage: ${0} [${MODE_32_9},${MODE_21_9}]"
+  exit 1
+  ;;
 esac
 
 # xrandr modes
@@ -27,12 +27,12 @@ XRANDR_MODE_21_9='3440x1440'
 XRANDR_MODE=''
 
 case "${MODE}" in
-"${MODE_32_9}" )
-XRANDR_MODE="${XRANDR_MODE_32_9}"
-;;
- "${MODE_21_9}")
-XRANDR_MODE="${XRANDR_MODE_21_9}"
-;;
+"${MODE_32_9}")
+  XRANDR_MODE="${XRANDR_MODE_32_9}"
+  ;;
+"${MODE_21_9}")
+  XRANDR_MODE="${XRANDR_MODE_21_9}"
+  ;;
 esac
 
 echo "XRANDR_MODE: ${XRANDR_MODE}"

@@ -1,6 +1,6 @@
 [project]
 name = "dotfiles"
-version = "0.6.0"
+version = "0.6.1"
 description = ""
 authors = []
 readme = "README.md"
@@ -14,13 +14,16 @@ dev = [
     "poethepoet",
     "pre-commit",
     "ruff",
-    "xenon"
+    "shellcheck-py>=0.11.0.1",
+    "shfmt-py>=4.3.0",
+    "xenon",
 ]
 
 [tool.poe.tasks.check]
 help = "Run the lint, format, type and complexity checks, without changing anything"
 sequence = [
     { ref = "lint" },
+    { ref = "lint-shell" },
     { cmd = "ruff format --diff ." },
     { ref = "typecheck" },
     { ref = "complexity" },
@@ -36,6 +39,11 @@ cmd = "pre-commit run --all-files"
 help = "Lint with ruff, without changing anything"
 cmd = "ruff check ."
 
+[tool.poe.tasks.lint-shell]
+help = "Lint the shell files with shellcheck, without changing anything"
+# Same file list as `format-shell`. Config: .shellcheckrc
+cmd = "find aliases functions scripts dotfiles/aliases dotfiles/bash_profile dotfiles/bashrc dotfiles/functions dotfiles/profile -type f ! -name '*.md' -exec shellcheck {} +"
+
 [tool.poe.tasks.fix-imports]
 help = "Sort and fix the imports"
 cmd = "ruff check --select I --fix ."
@@ -43,6 +51,11 @@ cmd = "ruff check --select I --fix ."
 [tool.poe.tasks.format]
 help = "Format the code"
 cmd = "ruff format ."
+
+[tool.poe.tasks.format-shell]
+help = "Format the shell files"
+# The files are listed with find, as shfmt skips ones without a shebang or `.sh` when given a directory.
+cmd = "find aliases functions scripts dotfiles/aliases dotfiles/bash_profile dotfiles/bashrc dotfiles/functions dotfiles/profile -type f ! -name '*.md' -exec shfmt -i 2 -w {} +"
 
 [tool.poe.tasks.fix]
 help = "Apply the lint fixes (including imports), then format"

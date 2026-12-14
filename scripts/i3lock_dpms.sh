@@ -10,12 +10,13 @@ read -r standby suspend off < <(awk '/Standby:/ {print $2, $4, $6}' <<<"$dpms_qu
 dpms_enabled=true
 grep -q 'DPMS is Disabled' <<<"$dpms_query" && dpms_enabled=false
 
+# Restore the DPMS timeouts and state saved above.
 revert() {
   xset dpms "$standby" "$suspend" "$off"
   # Setting the timeouts may enable DPMS, so disable it afterwards.
   "$dpms_enabled" || xset -dpms
 }
-$(dirname $0)/mute.sh &
+"$(dirname "$0")/mute.sh" &
 trap revert HUP INT TERM
 xset +dpms dpms 0 0 20
 i3lock -n

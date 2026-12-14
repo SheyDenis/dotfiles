@@ -1,0 +1,183 @@
+{
+    "highlight.regexes": {
+        "(#|//)( DEV MARKER)(.*)":{
+            "decorations":[
+                {
+                    "backgroundColor": "yellow",
+                    "color":"red"
+                },
+                {
+                    "backgroundColor": "yellow",
+                    "color":"red"
+                },
+                {
+                    "color":"orange"
+                }
+            ]
+        },
+        "((?:<!-- *)?(?:#|// @|//|./\\*+|<!--|--|\\* @|{!|{{!--|{{!) *TODO(?:\\s*\\([^)]+\\))?:?)((?!\\w)(?: *-->| *\\*/| *!}| *--}}| *}}|(?= *(?:[^:]//|/\\*+|<!--|@|--|{!|{{!--|{{!))|(?: +[^\\n@]*?)(?= *(?:[^:]//|/\\*+|<!--|@|--(?!>)|{!|{{!--|{{!))|(?: +[^@\\n]+)?))": {
+            "filterFileRegex": ".*(?<!CHANGELOG.md)$",
+            "decorations": [
+                {
+                    "overviewRulerColor": "#ffcc00",
+                    "backgroundColor": "#ffcc00",
+                    "color": "#1f1f1f",
+                    "fontWeight": "bold"
+                },
+                {
+                    "backgroundColor": "#ffcc00",
+                    "color": "#1f1f1f"
+                }
+            ]
+        },
+        "((?:<!-- *)?(?:#|// @|//|./\\*+|<!--|--|\\* @|{!|{{!--|{{!) *(?:FIXME|FIX|BUG|UGLY|DEBUG|HACK)(?:\\s*\\([^)]+\\))?:?)((?!\\w)(?: *-->| *\\*/| *!}| *--}}| *}}|(?= *(?:[^:]//|/\\*+|<!--|@|--|{!|{{!--|{{!))|(?: +[^\\n@]*?)(?= *(?:[^:]//|/\\*+|<!--|@|--(?!>)|{!|{{!--|{{!))|(?: +[^@\\n]+)?))": {
+            "filterFileRegex": ".*(?<!CHANGELOG.md)$",
+            "decorations": [
+                {
+                    "overviewRulerColor": "#cc0000",
+                    "backgroundColor": "#cc0000",
+                    "color": "#1f1f1f",
+                    "fontWeight": "bold"
+                },
+                {
+                    "backgroundColor": "#cc0000",
+                    "color": "#1f1f1f"
+                }
+            ]
+        },
+        "((?:<!-- *)?(?:#|// @|//|./\\*+|<!--|--|\\* @|{!|{{!--|{{!) *(?:REVIEW|OPTIMIZE|TSC)(?:\\s*\\([^)]+\\))?:?)((?!\\w)(?: *-->| *\\*/| *!}| *--}}| *}}|(?= *(?:[^:]//|/\\*+|<!--|@|--|{!|{{!--|{{!))|(?: +[^\\n@]*?)(?= *(?:[^:]//|/\\*+|<!--|@|--(?!>)|{!|{{!--|{{!))|(?: +[^@\\n]+)?))": {
+            "filterFileRegex": ".*(?<!CHANGELOG.md)$",
+            "decorations": [
+                {
+                    "overviewRulerColor": "#00ccff",
+                    "backgroundColor": "#00ccff",
+                    "color": "#1f1f1f",
+                    "fontWeight": "bold"
+                },
+                {
+                    "backgroundColor": "#00ccff",
+                    "color": "#1f1f1f"
+                }
+            ]
+        },
+        "((?:<!-- *)?(?:#|// @|//|./\\*+|<!--|--|\\* @|{!|{{!--|{{!) *(?:IDEA)(?:\\s*\\([^)]+\\))?:?)((?!\\w)(?: *-->| *\\*/| *!}| *--}}| *}}|(?= *(?:[^:]//|/\\*+|<!--|@|--|{!|{{!--|{{!))|(?: +[^\\n@]*?)(?= *(?:[^:]//|/\\*+|<!--|@|--(?!>)|{!|{{!--|{{!))|(?: +[^@\\n]+)?))": {
+            "filterFileRegex": ".*(?<!CHANGELOG.md)$",
+            "decorations": [
+                {
+                    "overviewRulerColor": "#cc00cc",
+                    "backgroundColor": "#cc00cc",
+                    "color": "#1f1f1f",
+                    "fontWeight": "bold"
+                },
+                {
+                    "backgroundColor": "#cc00cc",
+                    "color": "#1f1f1f"
+                }
+            ]
+        }
+    },
+    "workbench.colorTheme": "dark-jetbrains-color-theme",
+    "window.autoDetectColorScheme": true,
+    "workbench.preferredLightColorTheme": "dark-jetbrains-color-theme",
+    "window.commandCenter": true,
+    "security.workspace.trust.enabled": true,
+    "go.inlayHints.constantValues": true,
+    "go.inlayHints.compositeLiteralFields": true,
+    "go.inlayHints.assignVariableTypes": true,
+    "go.inlayHints.ignoredError": true,
+    "go.lintTool": "golint",
+    "go.playground": {
+        "openbrowser": false,
+        "share": false,
+        "run": false
+    },
+    "go.toolsEnvVars": {
+        "GOPRIVATE": "<GOPRIVATE_VALUE_HERE>",
+        "GOROOT": "~/go/sdk/go1.26.4"
+    },
+    "go.editorContextMenuCommands": {
+        "playground": false
+    },
+    "go.survey.prompt": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.fontFamily": "'JetBrains Mono'",
+    "files.autoSave": "onWindowChange",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false
+    },
+    "editor.renderWhitespace": "all",
+    "editor.dragAndDrop": false,
+    "workbench.editor.dragToOpenWindow": false,
+    "search.quickOpen.includeSymbols": true,
+    "search.searchEditor.focusResultsOnSearch": true,
+    "search.showLineNumbers": true,
+    "search.mode": "view",
+    "todo-tree.highlights.useColourScheme": true,
+    "todo-tree.general.tags": [
+        "BUG",
+        "HACK",
+        "FIXME",
+        "TODO",
+        "XXX",
+        "[ ]",
+        "[x]",
+        "DEV MARKER"
+    ],
+    "editor.indentSize": "tabSize",
+    "partialDiff.enableTelemetry": false,
+    "git.path": "/usr/bin/git",
+    "indentRainbow.colorOnWhiteSpaceOnly": true,
+    "indentRainbow.errorColor": "rgba(128,32,32,0)",
+    "workbench.editor.highlightModifiedTabs": true,
+    "workbench.editor.focusRecentEditorAfterClose": false,
+    "editor.tabCompletion": "on",
+    "editor.tabSize": 2,
+    "scm.alwaysShowActions": true,
+    "scm.diffDecorationsGutterPattern": {
+        "added": true
+    },
+    "workbench.enableExperiments": false,
+    "workbench.startupEditor": "newUntitledFile",
+    "window.openFilesInNewWindow": "on",
+    "window.openFoldersInNewWindow": "on",
+    "files.trimTrailingWhitespace": true,
+    "search.exclude": {
+        "**/.venv": true
+    },
+    "update.mode": "none",
+    "extensions.autoUpdate": "off",
+    "terminal.integrated.altClickMovesCursor": false,
+    "terminal.integrated.cursorBlinking": true,
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "terminal.integrated.enablePersistentSessions": false,
+    "python.experiments.enabled": false,
+    "jupyter.experiments.enabled": false,
+    "yaml.extension.recommendations": false,
+    "yaml.format.singleQuote": true,
+    "cSpell.userWords": [
+        "isort",
+        "mypy",
+        "pypi",
+        "pytest",
+        "yapf"
+    ],
+    "shellformat.flag": "-i 2",
+    "git.alwaysShowStagedChangesResourceGroup": true,
+    "highlight.decorations": {
+        "rangeBehavior": 3
+    },
+    "redhat.telemetry.enabled": false,
+    "claudeCode.preferredLocation": "panel",
+    "claudeCode.attachOpenFile": false,
+    "claudeCode.attachSelection": false,
+    "claudeCode.autosave": false,
+    "claudeCode.environmentVariables": [],
+    "chat.useClaudeHooks": true,
+    "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg",
+    "chat.titleBar.signIn.enabled": false,
+    "workbench.browser.showInTitleBar": true,
+    "terminal.integrated.initialHint": false,
+    "chat.agent.enabled": false
+}

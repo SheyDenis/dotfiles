@@ -9,14 +9,14 @@
 # Needs pactl, paplay.
 
 case "$1" in
-  +)
++)
   pactl set-sink-mute @DEFAULT_SINK@ off
   pactl set-sink-volume @DEFAULT_SINK@ +5%
   ;;
-  -)
+-)
   pactl set-sink-volume @DEFAULT_SINK@ -5%
   ;;
-  m)
+m)
   pactl set-sink-mute @DEFAULT_SINK@ toggle
   ;;
 esac

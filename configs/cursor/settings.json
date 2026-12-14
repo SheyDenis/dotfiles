@@ -1,5 +1,8 @@
 {
+    "window.autoDetectColorScheme": true,
+    "workbench.preferredLightColorTheme": "dark-jetbrains-color-theme",
     "window.commandCenter": true,
+    "security.workspace.trust.enabled": true,
     "go.inlayHints.constantValues": true,
     "go.inlayHints.compositeLiteralFields": true,
     "go.inlayHints.assignVariableTypes": true,
@@ -12,16 +15,19 @@
     },
     "go.toolsEnvVars": {
         "GOPRIVATE": "<GOPRIVATE_VALUE_HERE>",
-        "GOROOT": "~/go/sdk/go1.24.6"
+        "GOROOT": "~/go/sdk/go1.26.4"
     },
     "diffEditor.ignoreTrimWhitespace": false,
-    "workbench.colorTheme": "Dracula Theme",
+    "workbench.colorTheme": "dark-jetbrains-color-theme",
     "cursor.composer.shouldChimeAfterChatFinishes": true,
     "editor.fontFamily": "'JetBrains Mono'",
     "files.autoSave": "onWindowChange",
     "files.trimTrailingWhitespace": true,
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true,
+    "[markdown]":{
+        "files.trimTrailingWhitespace": false
+    },
     "editor.renderWhitespace": "all",
     "go.editorContextMenuCommands": {
         "playground": false
@@ -34,7 +40,6 @@
     "search.quickOpen.includeSymbols": true,
     "search.searchEditor.focusResultsOnSearch": true,
     "search.showLineNumbers": true,
-    "workbench.editor.highlightModifiedTabs": true,
     "todo-tree.highlights.useColourScheme": true,
     "todo-tree.general.tags": [
         "BUG",
@@ -49,5 +54,13 @@
     "cursor.composer.usageSummaryDisplay": "always",
     "search.mode": "view",
     "editor.indentSize": "tabSize",
-    "partialDiff.enableTelemetry": false
+    "partialDiff.enableTelemetry": false,
+    "git.path": "/usr/bin/git",
+    "indentRainbow.colorOnWhiteSpaceOnly": true,
+    "indentRainbow.errorColor": "rgba(128,32,32,0)",
+    "workbench.editor.highlightModifiedTabs": true,
+    "workbench.editor.focusRecentEditorAfterClose": false,
+    "cursor.composer.queueMessageDefaultBehavior": "steer",
+    "cursor.general.glassShowWarningNotifications": true,
+    "claudeCode.preferredLocation": "panel"
 }

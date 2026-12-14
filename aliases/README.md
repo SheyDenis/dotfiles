@@ -9,6 +9,8 @@ Optional, tool specific shell aliases. General aliases are in [`dotfiles/aliases
 | `brew`   | Homebrew shortcuts for listing, updating, upgrading and cleaning up.          |
 | `git`    | List and delete local branches whose upstream is gone. Supports bash and zsh. |
 | `pipenv` | Clean or refresh the current pipenv virtual environment.                      |
+| `poetry` | Create, install, activate and update a poetry environment, and update poetry. |
+| `uv`     | Create, sync, activate and update a uv environment, and update uv.            |
 
 `brew-upgrade` uses the `notify` function from [`dotfiles/functions`](../dotfiles/functions).
 
