@@ -175,7 +175,7 @@
     "claudeCode.autosave": false,
     "claudeCode.environmentVariables": [],
     "chat.useClaudeHooks": true,
-    "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg",
+    "todo-tree.ripgrep.ripgrep": "/usr/bin/rg",
     "chat.titleBar.signIn.enabled": false,
     "workbench.browser.showInTitleBar": true,
     "terminal.integrated.initialHint": false,

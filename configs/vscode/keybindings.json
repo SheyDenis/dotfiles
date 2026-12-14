@@ -1,30 +1,30 @@
 // Place your key bindings in this file to override the defaults
 [
     {
-        "key": "shift+cmd+-",
+        "key": "ctrl+shift+-",
         "command": "-workbench.action.zoomOut"
     },
     {
-        "key": "shift+cmd+=",
+        "key": "ctrl+shift+=",
         "command": "-workbench.action.zoomIn"
     },
     {
-        "key": "shift+cmd+-",
+        "key": "ctrl+shift+-",
         "command": "editor.foldAll",
         "when": "editorTextFocus && foldingEnabled"
     },
     {
-        "key": "cmd+r cmd+0",
+        "key": "ctrl+r ctrl+0",
         "command": "-editor.foldAll",
         "when": "editorTextFocus && foldingEnabled"
     },
     {
-        "key": "shift+cmd+=",
+        "key": "ctrl+shift+=",
         "command": "editor.unfoldAll",
         "when": "editorTextFocus && foldingEnabled"
     },
     {
-        "key": "cmd+r cmd+j",
+        "key": "ctrl+r ctrl+j",
         "command": "-editor.unfoldAll",
         "when": "editorTextFocus && foldingEnabled"
     },
@@ -33,27 +33,27 @@
         "command": "-workbench.action.selectTheme"
     },
     {
-        "key": "cmd+1",
+        "key": "ctrl+1",
         "command": "workbench.view.explorer",
         "when": "viewContainer.workbench.view.explorer.enabled && !explorerViewletFocus"
     },
     {
-        "key": "cmd+1",
+        "key": "ctrl+1",
         "command": "-workbench.view.explorer",
         "when": "viewContainer.workbench.view.explorer.enabled && !explorerViewletFocus"
     },
     {
-        "key": "cmd+1",
+        "key": "ctrl+1",
         "command": "-workbench.action.toggleSidebarVisibility",
         "when": "explorerViewletFocus"
     },
     {
-        "key": "cmd+1",
+        "key": "ctrl+1",
         "command": "workbench.action.focusFirstEditorGroup",
         "when": "explorerViewletFocus"
     },
     {
-        "key": "cmd+1",
+        "key": "ctrl+1",
         "command": "-workbench.action.focusFirstEditorGroup"
     },
     {
@@ -62,7 +62,7 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "alt+cmd+k",
+        "key": "ctrl+alt+k",
         "command": "-bookmarks.toggle",
         "when": "editorTextFocus"
     },
@@ -110,17 +110,17 @@
     //  note: usually when I fold I want to fold all, but when I unfold I want to unfold recursively
     //  so I added for now only the unfold and kept fold commented
     {
-        "key": "cmd+=",
+        "key": "ctrl+=",
         "command": "editor.unfoldRecursively",
         "when": "editorTextFocus && foldingEnabled"
     },
     {
-        "key": "cmd+-",
+        "key": "ctrl+-",
         "command": "editor.foldRecursively",
         "when": "editorTextFocus && foldingEnabled"
     },
     // from anywhere, focus on editor without closing the panes
-    // if I remove the when, then also when cmd+b in a method, I can't return
+    // if I remove the when, then also when ctrl+b in a method, I can't return
     // so I manually set a few common use cases
     {
         "key": "escape",
@@ -128,34 +128,34 @@
         "when": "explorerViewletFocus"
     },
     {
-        "key": "cmd+-",
+        "key": "ctrl+-",
         "command": "-workbench.action.zoomOut"
     },
     {
-        "key": "cmd+=",
+        "key": "ctrl+=",
         "command": "-workbench.action.zoomIn"
     },
     {
-        "key": "cmd+-",
+        "key": "ctrl+-",
         "command": "workbench.files.action.collapseExplorerFolders",
         "when": "filesExplorerFocus"
     },
     {
-        "key": "shift+cmd+]",
+        "key": "ctrl+shift+]",
         "command": "workbench.action.nextEditor",
         "when": "!terminalFocus"
     },
     {
-        "key": "shift+cmd+]",
+        "key": "ctrl+shift+]",
         "command": "-workbench.action.nextEditor"
     },
     {
-        "key": "shift+cmd+[",
+        "key": "ctrl+shift+[",
         "command": "workbench.action.previousEditor",
         "when": "!terminalFocus"
     },
     {
-        "key": "shift+cmd+[",
+        "key": "ctrl+shift+[",
         "command": "-workbench.action.previousEditor"
     }
 ]
