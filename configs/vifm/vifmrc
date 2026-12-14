@@ -245,7 +245,7 @@ filetype {*.sh} vim
 " Misc
 filetype {*.csv,*.xml} vim
 filetype {*.diff,*.patch} vim
-filetype {*.json} vim
+filetype {*.json,*.jsonl} vim
 filetype {*.log} vim
 filetype {*.md} vim
 filetype {*.toml,*.tml} vim
