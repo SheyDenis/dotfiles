@@ -48,7 +48,7 @@ cmd = "ruff format ."
 [tool.poe.tasks.format-shell]
 help = "Format the shell files"
 # The files are listed with find, as shfmt skips ones without a shebang or `.sh` when given a directory.
-cmd = "find aliases functions scripts -type f ! -name '*.md' -exec shfmt -i 2 -w {} +"
+cmd = "find aliases functions scripts dotfiles/aliases dotfiles/bash_profile dotfiles/bashrc dotfiles/functions dotfiles/profile -type f ! -name '*.md' -exec shfmt -i 2 -w {} +"
 
 [tool.poe.tasks.fix]
 help = "Apply the lint fixes (including imports), then format"
