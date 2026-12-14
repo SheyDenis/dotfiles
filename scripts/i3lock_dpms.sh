@@ -15,7 +15,7 @@ revert() {
   # Setting the timeouts may enable DPMS, so disable it afterwards.
   "$dpms_enabled" || xset -dpms
 }
-$(dirname $0)/mute.sh &
+"$(dirname "$0")/mute.sh" &
 trap revert HUP INT TERM
 xset +dpms dpms 0 0 20
 i3lock -n

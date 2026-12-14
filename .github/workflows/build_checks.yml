@@ -38,3 +38,7 @@ jobs:
       - name: Check Shell Formatting
         # shfmt is not a pre-commit hook. Keep the files in sync with the `format-shell` task.
         run: find aliases functions scripts dotfiles/aliases dotfiles/bash_profile dotfiles/bashrc dotfiles/functions dotfiles/profile -type f ! -name '*.md' -exec uv run shfmt -i 4 -d {} +
+      - name: Lint Shell Files
+        # Run even if the formatting check failed, to report both.
+        if: ${{ !cancelled() }}
+        run: uv run poe lint-shell

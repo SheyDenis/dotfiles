@@ -14,6 +14,7 @@ dev = [
     "poethepoet",
     "pre-commit",
     "ruff",
+    "shellcheck-py>=0.11.0.1",
     "shfmt-py>=4.3.0",
     "xenon",
 ]
@@ -22,6 +23,7 @@ dev = [
 help = "Run the lint, format, type and complexity checks, without changing anything"
 sequence = [
     { ref = "lint" },
+    { ref = "lint-shell" },
     { cmd = "ruff format --diff ." },
     { ref = "typecheck" },
     { ref = "complexity" },
@@ -36,6 +38,11 @@ cmd = "pre-commit run --all-files"
 [tool.poe.tasks.lint]
 help = "Lint with ruff, without changing anything"
 cmd = "ruff check ."
+
+[tool.poe.tasks.lint-shell]
+help = "Lint the shell files with shellcheck, without changing anything"
+# Same file list as `format-shell`. Config: .shellcheckrc
+cmd = "find aliases functions scripts dotfiles/aliases dotfiles/bash_profile dotfiles/bashrc dotfiles/functions dotfiles/profile -type f ! -name '*.md' -exec shellcheck {} +"
 
 [tool.poe.tasks.fix-imports]
 help = "Sort and fix the imports"

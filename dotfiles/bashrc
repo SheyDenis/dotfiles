@@ -21,9 +21,11 @@ source ~/.functions
 # Start of prompt setup
 # Exit status (green/red), time, user@host, directory and git branch.
 # %GIT_PS_MARK% is replaced with the git branch below.
+# shellcheck disable=SC2016 # expanded each time the prompt is shown
 ps_string='- [\[\e[$(($? ? 31 : 32))m\]${?}\[\e[0m\]][\D{%H:%M:%S}][\u@\h \W%GIT_PS_MARK%]\$ '
 if [ -e '/usr/share/git/completion/git-prompt.sh' ]; then
   source /usr/share/git/completion/git-prompt.sh
+  # shellcheck disable=SC2016
   git_ps='$(__git_ps1 " (%s)")'
   ps_string="${ps_string/\%GIT_PS_MARK\%/${git_ps}}"
   unset git_ps

@@ -9,4 +9,5 @@ alias brew-list-installed-dependency='brew list --installed-as-dependency'
 alias brew-list-installed-explicit='brew list --installed-on-request'
 alias brew-list-installed='brew list'
 alias brew-update='brew update && brew outdated'
+# shellcheck disable=SC2154 # `fg` and `reset_color` come from zsh
 alias brew-upgrade='nice -n 20 brew upgrade && brew-cleanup-check ; notify "Brew upgrade completed" ; echo "\n\n${fg[red]}Remember to also upgrade aws-cli!${reset_color}"'

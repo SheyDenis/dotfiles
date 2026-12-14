@@ -1,0 +1,6 @@
+# Most files are sourced and have no shebang.
+shell=bash
+# Sourced files only exist on the installed machine.
+disable=SC1090,SC1091
+# Style only: grouping repeated redirects.
+disable=SC2129

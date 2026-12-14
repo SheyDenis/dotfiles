@@ -5,15 +5,15 @@
 function blink() {
   # Makes the terminal window label in the application list to bold.
 
-  window_title="$(wmctrl -l | grep "$(printf '0x%0.8x' ${WINDOWID})" | awk '{for (i = 4; i <= NF; i++){ printf "%s" $i, OFS} print "" }')"
+  window_title="$(wmctrl -l | grep "$(printf '0x%0.8x' "${WINDOWID:-0}")" | awk '{for (i = 4; i <= NF; i++){ printf "%s" $i, OFS} print "" }')"
   if [ -z "${window_title}" ]; then
     window_title="Window title missing!"
   fi
 
-  for flag in ${@}; do
+  for flag in "$@"; do
     if [ "${flag}" == '-n' ]; then
       shift
-      args+="${@}"
+      args+="$*"
       notify-send -t 0 "$(date)" "${window_title}\n ${args}"
       break
     else
@@ -28,8 +28,8 @@ function blink() {
 
 function notify() {
   # cmd="display notification \"$@\""
-  cmd="display alert \"[rc=${?}] $@\""
-  osascript -e ${cmd}
+  cmd="display alert \"[rc=${?}] $*\""
+  osascript -e "${cmd}"
 }
 
 # Load more functions
