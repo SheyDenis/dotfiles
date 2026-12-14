@@ -9,16 +9,16 @@
 # Needs pactl, paplay.
 
 case "$1" in
-  +)
-  pactl set-sink-mute @DEFAULT_SINK@ off
-  pactl set-sink-volume @DEFAULT_SINK@ +5%
-  ;;
-  -)
-  pactl set-sink-volume @DEFAULT_SINK@ -5%
-  ;;
-  m)
-  pactl set-sink-mute @DEFAULT_SINK@ toggle
-  ;;
++)
+    pactl set-sink-mute @DEFAULT_SINK@ off
+    pactl set-sink-volume @DEFAULT_SINK@ +5%
+    ;;
+-)
+    pactl set-sink-volume @DEFAULT_SINK@ -5%
+    ;;
+m)
+    pactl set-sink-mute @DEFAULT_SINK@ toggle
+    ;;
 esac
 
 paplay /usr/share/sounds/freedesktop/stereo/bell.oga

@@ -1,6 +1,6 @@
 [project]
 name = "dotfiles"
-version = "0.6.0"
+version = "0.6.1"
 description = ""
 authors = []
 readme = "README.md"
@@ -14,7 +14,8 @@ dev = [
     "poethepoet",
     "pre-commit",
     "ruff",
-    "xenon"
+    "shfmt-py>=4.3.0",
+    "xenon",
 ]
 
 [tool.poe.tasks.check]
@@ -43,6 +44,11 @@ cmd = "ruff check --select I --fix ."
 [tool.poe.tasks.format]
 help = "Format the code"
 cmd = "ruff format ."
+
+[tool.poe.tasks.format-shell]
+help = "Format the shell files"
+# The files are listed with find, as shfmt skips ones without a shebang or `.sh` when given a directory.
+cmd = "find aliases functions scripts -type f ! -name '*.md' -exec shfmt -i 4 -w {} +"
 
 [tool.poe.tasks.fix]
 help = "Apply the lint fixes (including imports), then format"

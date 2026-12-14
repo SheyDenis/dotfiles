@@ -7,15 +7,15 @@
 # Log file for this script
 LOG="/tmp/suspendlock.log"
 
-echo "$(date) - Starting $0" >> $LOG
+echo "$(date) - Starting $0" >>$LOG
 
-amixer set Master 0% on &>> $LOG
-amixer set Master 0% on -c 0 &>> $LOG
-amixer set Speaker 0% on &>> $LOG
-amixer set Speaker 0% on -c 0 &>> $LOG
+amixer set Master 0% on &>>$LOG
+amixer set Master 0% on -c 0 &>>$LOG
+amixer set Speaker 0% on &>>$LOG
+amixer set Speaker 0% on -c 0 &>>$LOG
 
-echo "$(date) - Locking screen" >> $LOG
-dm-tool lock &>> $LOG
+echo "$(date) - Locking screen" >>$LOG
+dm-tool lock &>>$LOG
 sleep 5
-echo "$(date) - Suspending system" >> $LOG
-systemctl suspend &>> $LOG
+echo "$(date) - Suspending system" >>$LOG
+systemctl suspend &>>$LOG

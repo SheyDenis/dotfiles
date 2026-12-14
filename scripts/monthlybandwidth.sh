@@ -8,7 +8,7 @@ BANDWIDTH_USAGE="$(vnstat -m --oneline | cut -d';' -f11 | tr -d ' ')"
 OUTPUT_STR="${BANDWIDTH_USAGE}"
 
 print_help() {
-	cat <<EOF
+    cat <<EOF
 Usage:
   No parameters : Outputs this month's bandwidth usage with postfix depending on vnstat.
   -m : The same as no parameters but prefix the output of "date +%b" to the output.
@@ -17,22 +17,22 @@ EOF
 }
 
 while [[ $# -gt 0 ]]; do
-	key="$1"
+    key="$1"
 
-	case $key in
-		-m)
-			OUTPUT_STR="$(date +%b): $OUTPUT_STR"
-			shift
-			;;
-		-h)
-			print_help
-			exit 0
-			;;
-		*)
-			print_help
-			exit 1
-			;;
-	esac
+    case $key in
+    -m)
+        OUTPUT_STR="$(date +%b): $OUTPUT_STR"
+        shift
+        ;;
+    -h)
+        print_help
+        exit 0
+        ;;
+    *)
+        print_help
+        exit 1
+        ;;
+    esac
 done
 
 echo "${OUTPUT_STR}"

@@ -61,3 +61,5 @@ if [ -n "${path_dups}" ]; then
     printf '\e[31mWARNING: duplicate paths in PATH:\n%s\e[0m\n' "${path_dups}"
 fi
 unset path_dups
+
+export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"

@@ -11,9 +11,9 @@ dpms_enabled=true
 grep -q 'DPMS is Disabled' <<<"$dpms_query" && dpms_enabled=false
 
 revert() {
-  xset dpms "$standby" "$suspend" "$off"
-  # Setting the timeouts may enable DPMS, so disable it afterwards.
-  "$dpms_enabled" || xset -dpms
+    xset dpms "$standby" "$suspend" "$off"
+    # Setting the timeouts may enable DPMS, so disable it afterwards.
+    "$dpms_enabled" || xset -dpms
 }
 $(dirname $0)/mute.sh &
 trap revert HUP INT TERM
