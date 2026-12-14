@@ -4,6 +4,7 @@
 
 # bash skips ~/.profile when this file exists
 [[ -f ~/.profile ]] && . ~/.profile
+# login shells (SSH, TTY) don't read ~/.bashrc on their own
 [[ -f ~/.bashrc ]] && . ~/.bashrc
 
 # Added by Toolbox App
