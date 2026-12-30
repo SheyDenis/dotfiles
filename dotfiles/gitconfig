@@ -12,8 +12,8 @@
     excludesfile = ~/.gitignore
 
 [user]
-    name = <name>
-    email = <email>
+    name = SheyDenis
+    email = SheyDenis@users.noreply.github.com
     signingkey = <signingkey>
 
 [url "git@github.com:"]
