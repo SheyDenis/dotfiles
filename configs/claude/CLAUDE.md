@@ -10,6 +10,7 @@
 - This includes file paths that may contain my home directory (use `~` or `$HOME` instead), email addresses, and similar personal details.
 - This applies to everything that goes into a commit: file contents and commit messages.
 - Before committing, check the staged diff and the commit message for PII. If you find any, or are unsure whether something counts, stop and ask me.
+- Whenever you write an author anywhere in a new file or one that isn't committed yet (`pyproject.toml` and file header comments are only examples), use my GitHub noreply email (`@users.noreply.github.com`) unless I specify otherwise. That address is not PII. Never replace author values that are already committed.
 
 # Notifications
 
