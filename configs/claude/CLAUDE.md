@@ -10,7 +10,7 @@
 - This includes file paths that may contain my home directory (use `~` or `$HOME` instead), email addresses, and similar personal details.
 - This applies to everything that goes into a commit: file contents and commit messages.
 - Before committing, check the staged diff and the commit message for PII. If you find any, or are unsure whether something counts, stop and ask me.
-- Whenever you write an author anywhere in a new file or one that isn't committed yet (`pyproject.toml` and file header comments are only examples), use my GitHub noreply email (`@users.noreply.github.com`) unless I specify otherwise. That address is not PII. Never replace author values that are already committed.
+- Whenever you write an author anywhere in a new file or one that isn't committed yet (`pyproject.toml` and file header comments are only examples), use my GitHub noreply email (`@users.noreply.github.com`, from `git config --global user.email`) unless I specify otherwise. That address is not PII. Never replace author values that are already committed.
 
 # Notifications
 
@@ -37,11 +37,11 @@
 - For modified files, include how many lines were added and removed in each (e.g. `path/to/file: +12 / -3`).
 - This list must be the last part of the summary message.
 
-## TickTick
+# TickTick
 - When I ask to be reminded of something or to create a task, use TickTick unless I specifically ask for something else.
 - For every TickTick task or reminder you create:
   - Add the tag "Claude", plus exactly one size tag: "big", "medium" or "small" (I follow the 1-3-5 rule).
   - Set a priority.
   - Add the "motorcycle" tag if it's motorcycle-related.
 - If I give no date, ask whether to add one or keep it undated.
-- Before adding a dated task or reminder, check whether that day already has more than 1 big / 3 medium / 5 small tasks, and tell me if it does.
+- Before adding a dated task or reminder, check whether adding it would put that day over 1 big / 3 medium / 5 small tasks, and tell me if it would.
