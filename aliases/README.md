@@ -7,6 +7,7 @@ Optional, tool specific shell aliases. General aliases are in [`dotfiles/aliases
 | File     | Description                                                                   |
 |----------|-------------------------------------------------------------------------------|
 | `brew`   | Homebrew shortcuts for listing, updating, upgrading and cleaning up.          |
+| `claude` | Print the Claude Code version, or update it. Needs an npm global install.     |
 | `git`    | List and delete local branches whose upstream is gone. Supports bash and zsh. |
 | `pipenv` | Clean or refresh the current pipenv virtual environment.                      |
 | `poetry` | Create, install, activate and update a poetry environment, and update poetry. |

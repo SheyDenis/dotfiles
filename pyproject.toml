@@ -1,12 +1,15 @@
 [project]
 name = "dotfiles"
-version = "0.6.1"
+version = "0.6.2"
 description = ""
-authors = []
+authors = [{ name = "SheyDenis" }]
 readme = "README.md"
 requires-python = ">=3.13"
 
 dependencies = []
+
+[project.urls]
+Author = "https://github.com/SheyDenis"
 
 [dependency-groups]
 dev = [

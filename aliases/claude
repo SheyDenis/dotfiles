@@ -1,0 +1,8 @@
+# Claude-Code aliases
+
+# Define nothing if Claude-Code is not installed.
+command -v claude >/dev/null 2>&1 || return 0
+
+alias claude-desktop='claude-desktop --password-store=gnome-libsecret'
+alias claude-update='echo -n "Version before: " && claude-version && echo "" && npm-update-package -g @anthropic-ai/claude-code && echo -n "Version after: " && claude-version'
+alias claude-version='npm-get-version -g @anthropic-ai/claude-code'

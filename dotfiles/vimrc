@@ -11,6 +11,15 @@ highlight SpellBad cterm=underline ctermbg=none ctermfg=red
 highlight ExtraWhitespace ctermbg=red guibg=red
 autocmd ColorScheme * highlight ExtraWhitespace ctermbg=red guibg=red
 match ExtraWhitespace /\s\+$/
+highlight DevMarker cterm=bold ctermbg=yellow ctermfg=black gui=bold guibg=yellow guifg=black
+autocmd ColorScheme * highlight DevMarker cterm=bold ctermbg=yellow ctermfg=black gui=bold guibg=yellow guifg=black
+" In order: /* */ block, <!-- --> block, run of line comments, trailing comment
+let g:dev_marker_pattern = '/\*\_[ \t*]*DEV MARKER\>\_.\{-}\*/'
+      \ . '\|<!--\_s*DEV MARKER\>\_.\{-}-->'
+      \ . '\|^\s*\(//\|#\|--\|"\|;\|%\)\s*DEV MARKER\>.*\(\n\s*\1.*\)*'
+      \ . '\|\S\+\s*DEV MARKER\>.*'
+" matchadd() is per window, so add it to each one once
+autocmd VimEnter,WinEnter * if !exists('w:dev_marker') | let w:dev_marker = matchadd('DevMarker', g:dev_marker_pattern) | endif
 "set breakindent
 "set breakindentopt=sbr
 set colorcolumn=80

@@ -16,14 +16,18 @@
       "Edit(~/.netrc)"
     ]
   },
+  "model": "opusplan",
   "worktree": {
     "baseRef": "head"
   },
+  "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh"
   },
-  "enabledPlugins": {},
+  "enabledPlugins": {
+    "clangd-lsp@claude-plugins-official": true
+  },
   "extraKnownMarketplaces": {
     "ponytail": {
       "source": {
@@ -32,6 +36,8 @@
       }
     }
   },
+  "clawdFileProgressEnabled": true,
+  "askUserQuestionTimeout": "never",
   "pluginConfigs": {
     "ponytail@synced": {
       "options": {
@@ -46,8 +52,9 @@
   "theme": "dark",
   "editorMode": "normal",
   "preferredNotifChannel": "auto",
+  "autoCompactEnabled": true,
   "autoContinueAtUsageLimit": true,
+  "terminalProgressBarEnabled": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "model": "opus"
+  "agentPushNotifEnabled": true
 }

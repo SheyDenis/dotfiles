@@ -13,6 +13,13 @@ done
 unset dir
 # End of PATH setup
 
+# Start of nvm setup
+# Before the aliases, their command -v guards need the nvm PATH.
+export NVM_DIR="$HOME/.nvm"
+mkdir -p "$NVM_DIR"
+source /usr/share/nvm/init-nvm.sh
+# End of nvm setup
+
 # Start of aliases and functions loading
 source ~/.aliases
 source ~/.functions
@@ -71,12 +78,6 @@ export POETRY_VIRTUALENVS_IN_PROJECT=true
 # Keep an existing (e.g. forwarded) agent, else use the systemd user ssh-agent
 export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-${XDG_RUNTIME_DIR}/ssh-agent.socket}"
 # End of SSH agent setup
-
-# Start of nvm setup
-export NVM_DIR="$HOME/.nvm"
-mkdir -p "$NVM_DIR"
-source /usr/share/nvm/init-nvm.sh
-# End of nvm setup
 
 # Start of duplicate PATH check
 # Warn about duplicate entries in PATH, ignoring trailing slashes

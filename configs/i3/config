@@ -19,6 +19,11 @@ font pango:monospace 8
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
 #font pango:DejaVu Sans Mono 8
 
+# Show StatusNotifierItem tray icons (e.g. JetBrains Toolbox) in i3bar, which only supports XEmbed.
+# Requires the `snixembed` package: sudo pacman -S snixembed
+# Keep above dex, so it starts before the autostarted apps.
+exec --no-startup-id snixembed --fork
+
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
 exec --no-startup-id dex --autostart --environment i3
@@ -162,18 +167,25 @@ bindsym $mod+Shift+6 move container to workspace number $ws6
 bindsym $mod+Shift+7 move container to workspace number $ws7
 bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
-bindsym $mod+Shift+0 move container to workspace number $ws10
+bindsym $mod+Shift+0 move container to workspace $ws10
 
-##### start workspace configs
+########## start workspace configs ##########
 # xprop properties - https://i3wm.org/docs/userguide.html#command_criteria
 
 workspace $ws1 output DisplayPort-0
 workspace $ws10 output DisplayPort-0
 #workspace $ws11 output DisplayPort-1
 
+# Run one of these, then click on the target window:
+#   xprop WM_CLASS                -> WM_CLASS(STRING) = "<instance>", "<class>"
+#   xprop WM_NAME _NET_WM_NAME    -> title="..."
+#   xprop WM_CLASS WM_NAME WM_WINDOW_ROLE _NET_WM_WINDOW_TYPE    -> everything at once (+ window_role, window_type)
+
 for_window [class="Arandr" instance="arandr"] floating enable
 for_window [class="Solaar" instance="solaar"] floating enable
-for_window [class="Ulauncher" instance="ulauncher"] floating enable
+for_window [class="Ulauncher" instance="ulauncher"] floating enable, border none, move position center
+for_window [class="md.obsidian.Obsidian" title="^Community plugins - ObsidianVault - Obsidian"] floating enable
+for_window [class="md.obsidian.Obsidian" title="^Settings - ObsidianVault - Obsidian"] floating enable
 for_window [class="xpad" instance="xpad"] floating enable
 
 ## background workspace
@@ -181,7 +193,7 @@ for_window [class="Spotify"] move container to workspace $ws10
 for_window [class="steam" title="Friends List"] move container to workspace $ws10 floating enable
 for_window [class="steam"] move container to workspace $ws10
 
-##### end workspace configs
+########## end workspace configs ##########
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
