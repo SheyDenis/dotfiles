@@ -2,7 +2,8 @@
 # ~/.profile
 #
 
-export BROWSER="brave"
+# `xdg-settings` complains it is set
+#export BROWSER="brave-browser.desktop"
 export DE="i3"
 export EDITOR="/usr/bin/vim"
 export PAGER="/usr/bin/less"
