@@ -4,10 +4,52 @@
 
 # blink is Linux only (needs wmctrl and notify-send).
 if [[ "$(uname)" == Linux ]]; then
+  # Print the ID of this terminal's window. IDE terminals (PyCharm, CLion) don't set WINDOWID, so look for
+  # the window of the closest parent process that has one.
+  function _blink_window_id() {
+    if [ -n "${WINDOWID}" ]; then
+      printf '0x%08x\n' "${WINDOWID}"
+      return
+    fi
+
+    local pid=$$ windows matches dir name id
+    while [ "${pid:-0}" -gt 1 ]; do
+      windows="$(wmctrl -lp | awk -v pid="${pid}" '$3 == pid')"
+      [ -n "${windows}" ] && break
+      pid="$(ps -o ppid= -p "${pid}" | tr -d ' ')"
+    done
+    [ -n "${windows}" ] || return 1
+
+    if [ "$(wc -l <<<"${windows}")" -eq 1 ]; then
+      awk '{print $1}' <<<"${windows}"
+      return
+    fi
+
+    # One IDE process owns all of its project windows: pick the one titled after the project we're in.
+    dir="${PWD}"
+    while [ -n "${dir}" ]; do
+      name="${dir##*/}"
+      [ -f "${dir}/.idea/.name" ] && name="$(cat "${dir}/.idea/.name")"
+      id="$(awk -v name="${name}" '{
+        id = $1
+        sub(/^([^ ]+ +){4}/, "")
+        if ($0 == name || index($0, name " – ") == 1 || index($0, name " [") == 1) { print id; exit }
+      }' <<<"${windows}")"
+      if [ -n "${id}" ]; then
+        printf '%s\n' "${id}"
+        return
+      fi
+      dir="${dir%/*}"
+    done
+    return 1
+  }
+
   # Flag this terminal window as demanding attention (bold in the window list).
   # Usage: blink [-n [message...]]   (-n also sends a desktop notification with the window title and message)
   function blink() {
-    window_title="$(wmctrl -l | grep "$(printf '0x%0.8x' "${WINDOWID:-0}")" | awk '{for (i = 4; i <= NF; i++){ printf "%s" $i, OFS} print "" }')"
+    local window_id window_title flag args=''
+    window_id="$(_blink_window_id)"
+    window_title="$(wmctrl -l | awk -v id="${window_id}" '$1 == id { sub(/^([^ ]+ +){3}/, ""); print }')"
     if [ -z "${window_title}" ]; then
       window_title="Window title missing!"
     fi
@@ -24,8 +66,9 @@ if [[ "$(uname)" == Linux ]]; then
       fi
     done
 
-    [ -n "${WINDOWID}" ] && wmctrl -i -r "${WINDOWID}" -b add,demands_attention
-    return
+    if [ -n "${window_id}" ]; then
+      wmctrl -i -r "${window_id}" -b add,demands_attention
+    fi
   }
 fi
 
