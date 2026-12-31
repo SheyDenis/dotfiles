@@ -44,14 +44,26 @@ if [[ "$(uname)" == Linux ]]; then
     return 1
   }
 
+  # Print the name of the workspace (virtual desktop) the window with the given ID is on.
+  function _blink_workspace() {
+    local desktop
+    desktop="$(wmctrl -l | awk -v id="$1" '$1 == id { print $2 }')"
+    # The name follows "WA: N/A" or "WA: <x>,<y> <width>x<height>".
+    wmctrl -d | awk -v desktop="${desktop}" '$1 == desktop { sub(/^.* WA: (N\/A|[^ ]+ [^ ]+) +/, ""); print }'
+  }
+
   # Flag this terminal window as demanding attention (bold in the window list).
-  # Usage: blink [-n [message...]]   (-n also sends a desktop notification with the window title and message)
+  # Usage: blink [-n [message...]]   (-n also sends a desktop notification with the workspace, window title and message)
   function blink() {
-    local window_id window_title flag args=''
-    window_id="$(_blink_window_id)"
-    window_title="$(wmctrl -l | awk -v id="${window_id}" '$1 == id { sub(/^([^ ]+ +){3}/, ""); print }')"
+    local window_id window_title workspace flag args=''
+    window_id="$(_blink_window_id 2>/dev/null)"
+    window_title="$(wmctrl -l 2>/dev/null | awk -v id="${window_id}" '$1 == id { sub(/^([^ ]+ +){3}/, ""); print }')"
     if [ -z "${window_title}" ]; then
       window_title="Window title missing!"
+    fi
+    workspace="$(_blink_workspace "${window_id}" 2>/dev/null)"
+    if [ -n "${workspace}" ]; then
+      window_title="[workspace ${workspace}] ${window_title}"
     fi
 
     for flag in "$@"; do
@@ -67,7 +79,7 @@ if [[ "$(uname)" == Linux ]]; then
     done
 
     if [ -n "${window_id}" ]; then
-      wmctrl -i -r "${window_id}" -b add,demands_attention
+      wmctrl -i -r "${window_id}" -b add,demands_attention 2>/dev/null
     fi
   }
 fi
