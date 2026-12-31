@@ -17,7 +17,7 @@ autocmd ColorScheme * highlight DevMarker cterm=bold ctermbg=yellow ctermfg=blac
 let g:dev_marker_pattern = '/\*\_[ \t*]*DEV MARKER\>\_.\{-}\*/'
       \ . '\|<!--\_s*DEV MARKER\>\_.\{-}-->'
       \ . '\|^\s*\(//\|#\|--\|"\|;\|%\)\s*DEV MARKER\>.*\(\n\s*\1.*\)*'
-      \ . '\|\S\+\s*DEV MARKER\>.*'
+      \ . '\|\(//\|#\|--\|"\|;\|%\)\s*DEV MARKER\>.*'
 " matchadd() is per window, so add it to each one once
 autocmd VimEnter,WinEnter * if !exists('w:dev_marker') | let w:dev_marker = matchadd('DevMarker', g:dev_marker_pattern) | endif
 "set breakindent
